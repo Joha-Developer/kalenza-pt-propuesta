@@ -173,6 +173,16 @@
   }
 }
 
+@media (hover: none), (max-width: 767px) {
+  .quick-add-cq {
+    top: calc(100cqw - 56px);
+    height: auto;
+    min-height: 44px;
+    min-width: 44px;
+    justify-content: center;
+  }
+}
+
 /* ==========================================================================
    Scroll-Snap Product Gallery
    ========================================================================== */

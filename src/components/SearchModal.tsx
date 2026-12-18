@@ -69,16 +69,16 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
     >
       <div className="flex max-h-[85dvh] flex-col">
         <div className="flex items-center justify-between border-b border-[var(--hairline)] px-6 py-4">
-          <h1
+          <h2
             id="search-modal-title"
             className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--ink-muted)]"
           >
             Pesquisar no catálogo Kalenza
-          </h1>
+          </h2>
           <button
             type="button"
             onClick={() => close()}
-            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center text-[var(--ink-muted)] transition-colors hover:text-[var(--ink-primary)]"
+            className="inline-flex h-11 w-11 cursor-pointer items-center justify-center text-[var(--ink-muted)] transition-colors hover:text-[var(--ink-primary)]"
             aria-label="Fechar pesquisa"
           >
             <X className="h-4 w-4" />

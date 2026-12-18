@@ -73,12 +73,12 @@ export function CartDrawer({ isOpen, onClose, onCheckout }: CartDrawerProps) {
         {/* Header */}
         <div className="flex items-center justify-between border-b border-[var(--hairline)] px-6 py-4">
           <div className="flex items-baseline gap-2.5">
-            <h1
+            <h2
               id="cart-drawer-title"
               className="font-editorial text-[1.4rem] font-normal tracking-[-0.02em] text-[var(--ink-primary)]"
             >
               O seu cesto
-            </h1>
+            </h2>
             <span className="text-[12px] tabular-nums text-[var(--ink-muted)]">
               ({totalItems})
             </span>
@@ -86,7 +86,7 @@ export function CartDrawer({ isOpen, onClose, onCheckout }: CartDrawerProps) {
           <button
             type="button"
             onClick={() => close()}
-            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center text-[var(--ink-muted)] transition-colors hover:text-[var(--ink-primary)]"
+            className="inline-flex h-11 w-11 cursor-pointer items-center justify-center text-[var(--ink-muted)] transition-colors hover:text-[var(--ink-primary)]"
             aria-label="Fechar cesto"
           >
             <X className="h-4 w-4" />
@@ -160,7 +160,7 @@ export function CartDrawer({ isOpen, onClose, onCheckout }: CartDrawerProps) {
                           <button
                             type="button"
                             onClick={() => removeItem(item.id)}
-                            className="cursor-pointer p-1 text-[var(--ink-muted)] transition-colors hover:text-[var(--ink-primary)]"
+                            className="inline-flex min-h-[44px] min-w-[44px] shrink-0 cursor-pointer items-center justify-center text-[var(--ink-muted)] transition-colors hover:text-[var(--ink-primary)] sm:h-9 sm:w-9 sm:min-h-0 sm:min-w-0"
                             aria-label={`Remover ${item.title}`}
                           >
                             <Trash2 className="h-3.5 w-3.5" />
@@ -179,7 +179,7 @@ export function CartDrawer({ isOpen, onClose, onCheckout }: CartDrawerProps) {
                           <button
                             type="button"
                             onClick={() => updateQuantity(item.id, item.quantity - 1)}
-                            className="flex h-7 w-7 cursor-pointer items-center justify-center text-[var(--ink-primary)] hover:bg-[var(--bg-surface)]"
+                            className="flex h-9 w-9 min-w-[36px] cursor-pointer items-center justify-center text-[var(--ink-primary)] hover:bg-[var(--bg-surface)]"
                             aria-label="Diminuir quantidade"
                           >
                             <Minus className="h-3 w-3" />
@@ -190,7 +190,7 @@ export function CartDrawer({ isOpen, onClose, onCheckout }: CartDrawerProps) {
                           <button
                             type="button"
                             onClick={() => updateQuantity(item.id, item.quantity + 1)}
-                            className="flex h-7 w-7 cursor-pointer items-center justify-center text-[var(--ink-primary)] hover:bg-[var(--bg-surface)]"
+                            className="flex h-9 w-9 min-w-[36px] cursor-pointer items-center justify-center text-[var(--ink-primary)] hover:bg-[var(--bg-surface)]"
                             aria-label="Aumentar quantidade"
                           >
                             <Plus className="h-3 w-3" />
@@ -326,7 +326,7 @@ export function CartDrawer({ isOpen, onClose, onCheckout }: CartDrawerProps) {
                           quantity: 1,
                         })
                       }
-                      className="shrink-0 cursor-pointer border border-[var(--ink-primary)] px-2.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--ink-primary)] transition-colors hover:bg-[#141923] hover:text-[#F6F5F0]"
+                      className="min-h-[40px] shrink-0 cursor-pointer border border-[var(--ink-primary)] px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--ink-primary)] transition-colors hover:bg-[#141923] hover:text-[#F6F5F0]"
                     >
                       Adicionar
                     </button>

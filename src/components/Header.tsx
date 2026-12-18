@@ -143,11 +143,11 @@ export function Header({ onOpenCart, onOpenSearch }: HeaderProps) {
         </nav>
 
         {/* Actions: Pesquisar + Cesto + Mobile Toggle */}
-        <div className="flex items-center gap-4 sm:gap-6">
+        <div className="flex items-center gap-2 sm:gap-6">
           <button
             type="button"
             onClick={onOpenSearch}
-            className="inline-flex cursor-pointer items-center gap-2 text-[13px] font-medium text-[var(--ink-primary)] transition-colors hover:text-[#1A3F7A]"
+            className="inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center gap-2 text-[13px] font-medium text-[var(--ink-primary)] transition-colors hover:text-[#1A3F7A]"
             aria-label="Pesquisar no catálogo"
           >
             <Search className="h-4 w-4 stroke-[1.75]" aria-hidden="true" />
@@ -157,7 +157,7 @@ export function Header({ onOpenCart, onOpenSearch }: HeaderProps) {
           <button
             type="button"
             onClick={onOpenCart}
-            className="inline-flex cursor-pointer items-center gap-2 text-[13px] font-medium text-[var(--ink-primary)] transition-colors hover:text-[#1A3F7A]"
+            className="inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center gap-2 text-[13px] font-medium text-[var(--ink-primary)] transition-colors hover:text-[#1A3F7A]"
             aria-label={`Abrir cesto (${totalItems} artigos)`}
           >
             <ShoppingBag className="h-4 w-4 stroke-[1.75]" aria-hidden="true" />
@@ -172,7 +172,7 @@ export function Header({ onOpenCart, onOpenSearch }: HeaderProps) {
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="inline-flex h-9 w-9 cursor-pointer items-center justify-center border border-[var(--hairline)] text-[var(--ink-primary)] lg:hidden"
+            className="inline-flex h-11 w-11 cursor-pointer items-center justify-center border border-[var(--hairline)] text-[var(--ink-primary)] lg:hidden"
             aria-expanded={mobileMenuOpen}
             aria-label={mobileMenuOpen ? 'Fechar menu' : 'Abrir menu'}
           >

@@ -21,6 +21,8 @@ export interface UseNativeDialogReturn {
 export function useNativeDialog(options: UseNativeDialogOptions = {}): UseNativeDialogReturn {
   const { lightDismiss = true, onClose } = options;
   const dialogRef = useRef<HTMLDialogElement | null>(null);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
   const [isOpen, setIsOpen] = useState(false);
 
   const open = useCallback(() => {
@@ -59,7 +61,7 @@ export function useNativeDialog(options: UseNativeDialogOptions = {}): UseNative
       const value = dialog.returnValue;
       dialog.returnValue = '';
       setIsOpen(false);
-      onClose?.(value);
+      onCloseRef.current?.(value);
     };
 
     dialog.addEventListener('close', handleClose);
@@ -103,7 +105,7 @@ export function useNativeDialog(options: UseNativeDialogOptions = {}): UseNative
       dialog.removeEventListener('close', handleClose);
       removeFallback?.();
     };
-  }, [lightDismiss, onClose]);
+  }, [lightDismiss]);
 
   return {
     dialogRef,

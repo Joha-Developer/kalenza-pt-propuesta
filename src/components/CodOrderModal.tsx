@@ -26,6 +26,14 @@ const PAYMENT_OPTIONS: PaymentMethod[] = [
   'Multibanco / Cartão',
 ];
 
+interface ConfirmedOrderSnapshot {
+  ref: string;
+  total: number;
+  paymentMethod: string;
+  shippingLabel: string;
+  itemCount: number;
+}
+
 export function CodOrderModal({ isOpen, onClose, directItem }: CodOrderModalProps) {
   const {
     items: cartItems,
@@ -48,7 +56,7 @@ export function CodOrderModal({ isOpen, onClose, directItem }: CodOrderModalProp
   const [postalCode, setPostalCode] = useState('');
   const [city, setCity] = useState('');
   const [notes, setNotes] = useState('');
-  const [orderRef, setOrderRef] = useState<string | null>(null);
+  const [confirmedSnapshot, setConfirmedSnapshot] = useState<ConfirmedOrderSnapshot | null>(null);
 
   useEffect(() => {
     if (isOpen) {
@@ -60,7 +68,7 @@ export function CodOrderModal({ isOpen, onClose, directItem }: CodOrderModalProp
 
   useEffect(() => {
     if (!isOpen) {
-      setOrderRef(null);
+      setConfirmedSnapshot(null);
     }
   }, [isOpen]);
 
@@ -73,7 +81,14 @@ export function CodOrderModal({ isOpen, onClose, directItem }: CodOrderModalProp
   const handleSubmit = (event: React.FormEvent) => {
     event.preventDefault();
     const randomRef = `KLZ-${Math.floor(100000 + Math.random() * 900000)}`;
-    setOrderRef(randomRef);
+    const itemCount = orderItems.reduce((sum, item) => sum + item.quantity, 0);
+    setConfirmedSnapshot({
+      ref: randomRef,
+      total,
+      paymentMethod,
+      shippingLabel: timeline.label,
+      itemCount,
+    });
     if (!directItem) {
       clearCart();
     }
@@ -94,17 +109,17 @@ export function CodOrderModal({ isOpen, onClose, directItem }: CodOrderModalProp
             <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#1A3F7A]">
               Encomenda Portugal
             </p>
-            <h1
+            <h2
               id="cod-modal-title"
               className="font-editorial text-[1.45rem] font-normal tracking-[-0.02em] text-[var(--ink-primary)]"
             >
-              {orderRef ? 'Encomenda registada com sucesso' : 'Dados de entrega e pagamento'}
-            </h1>
+              {confirmedSnapshot ? 'Encomenda registada com sucesso' : 'Dados de entrega e pagamento'}
+            </h2>
           </div>
           <button
             type="button"
             onClick={() => close()}
-            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center text-[var(--ink-muted)] hover:text-[var(--ink-primary)]"
+            className="inline-flex h-11 w-11 cursor-pointer items-center justify-center text-[var(--ink-muted)] hover:text-[var(--ink-primary)]"
             aria-label="Fechar formulário de encomenda"
           >
             <X className="h-4 w-4" />
@@ -113,7 +128,7 @@ export function CodOrderModal({ isOpen, onClose, directItem }: CodOrderModalProp
 
         {/* Body */}
         <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-6">
-          {orderRef ? (
+          {confirmedSnapshot ? (
             <div className="space-y-6 py-4">
               <div className="flex items-start gap-4 border border-[#1A3F7A]/30 bg-[var(--bg-surface)] p-5">
                 <div className="flex h-9 w-9 shrink-0 items-center justify-center bg-[#1A3F7A] text-[#F6F5F0]">
@@ -121,13 +136,13 @@ export function CodOrderModal({ isOpen, onClose, directItem }: CodOrderModalProp
                 </div>
                 <div>
                   <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#1A3F7A]">
-                    Referência #{orderRef}
+                    Referência #{confirmedSnapshot.ref}
                   </p>
                   <p className="mt-1 font-editorial text-2xl text-[var(--ink-primary)]">
                     Obrigado pela sua preferência, {fullName || 'estimado cliente'}.
                   </p>
                   <p className="mt-2 text-[14px] text-[var(--ink-muted)]">
-                    A sua encomenda entrou em preparação para <strong>{city || 'Portugal'}</strong> ({postalCode}). Receberá notificação da transportadora com entrega prevista entre <strong>{timeline.estimatedRange}</strong>.
+                    A sua encomenda ({confirmedSnapshot.itemCount} {confirmedSnapshot.itemCount === 1 ? 'artigo' : 'artigos'}) entrou em preparação para <strong>{city || 'Portugal'}</strong> ({postalCode}). Receberá notificação da transportadora com entrega prevista entre <strong>{timeline.estimatedRange}</strong>.
                   </p>
                 </div>
               </div>
@@ -135,15 +150,15 @@ export function CodOrderModal({ isOpen, onClose, directItem }: CodOrderModalProp
               <div className="border border-[var(--hairline)] p-5 text-[13.5px]">
                 <div className="flex justify-between py-1">
                   <span className="text-[var(--ink-muted)]">Método selecionado</span>
-                  <span className="font-medium text-[var(--ink-primary)]">{paymentMethod}</span>
+                  <span className="font-medium text-[var(--ink-primary)]">{confirmedSnapshot.paymentMethod}</span>
                 </div>
                 <div className="flex justify-between py-1">
                   <span className="text-[var(--ink-muted)]">Envio</span>
-                  <span className="font-medium text-[var(--ink-primary)]">{timeline.label}</span>
+                  <span className="font-medium text-[var(--ink-primary)]">{confirmedSnapshot.shippingLabel}</span>
                 </div>
                 <div className="mt-2 flex justify-between border-t border-[var(--hairline)] pt-3 text-[15px] font-semibold text-[var(--ink-primary)]">
                   <span>Montante total</span>
-                  <span className="tabular-nums">{formatEUR(total)}</span>
+                  <span className="tabular-nums">{formatEUR(confirmedSnapshot.total)}</span>
                 </div>
               </div>
 

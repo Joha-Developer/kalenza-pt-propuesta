@@ -210,7 +210,7 @@ export function HomePage({ onOpenCart }: HomePageProps) {
               </div>
             </div>
 
-            {/* Direita: Lista numerada 01..09 */}
+            {/* Direita: Lista numerada 01..10 */}
             <div className="border-t border-[var(--hairline)]">
               {CATEGORIES.map((category, idx) => {
                 const isActive = idx === activeCategoryIndex;

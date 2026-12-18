@@ -216,7 +216,7 @@ function ProductPageContent({
                   onClick={() => scrollToSlide(activeImageIndex - 1)}
                   disabled={activeImageIndex === 0}
                   aria-label="Imagem anterior"
-                  className="flex h-9 w-9 cursor-pointer items-center justify-center border border-[var(--hairline)] bg-[#F6F5F0]/92 text-[var(--ink-primary)] backdrop-blur-sm transition-colors hover:border-[#1A3F7A] disabled:cursor-not-allowed disabled:opacity-40"
+                  className="flex h-11 w-11 cursor-pointer items-center justify-center border border-[var(--hairline)] bg-[#F6F5F0]/92 text-[var(--ink-primary)] backdrop-blur-sm transition-colors hover:border-[#1A3F7A] disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   <ChevronLeft className="h-4 w-4" />
                 </button>
@@ -225,7 +225,7 @@ function ProductPageContent({
                   onClick={() => scrollToSlide(activeImageIndex + 1)}
                   disabled={activeImageIndex === product.images.length - 1}
                   aria-label="Imagem seguinte"
-                  className="flex h-9 w-9 cursor-pointer items-center justify-center border border-[var(--hairline)] bg-[#F6F5F0]/92 text-[var(--ink-primary)] backdrop-blur-sm transition-colors hover:border-[#1A3F7A] disabled:cursor-not-allowed disabled:opacity-40"
+                  className="flex h-11 w-11 cursor-pointer items-center justify-center border border-[var(--hairline)] bg-[#F6F5F0]/92 text-[var(--ink-primary)] backdrop-blur-sm transition-colors hover:border-[#1A3F7A] disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   <ChevronRight className="h-4 w-4" />
                 </button>
