@@ -1,0 +1,352 @@
+@import "tailwindcss";
+
+:root {
+  --bg-base: #F6F5F0;
+  --bg-surface: #EDEBE3;
+  --bg-elevated: #E3E0D5;
+  --ink-primary: #141923;
+  --ink-muted: #4A5260;
+  --accent-primary: #1A3F7A;
+  --accent-hover: #132F5C;
+  --hairline: rgba(20, 25, 35, 0.12);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-base);
+    color: var(--ink-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg-base);
+    color: var(--ink-primary);
+    font-family: "Plus Jakarta Sans Variable", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.55;
+  }
+}
+
+.font-editorial {
+  font-family: "Newsreader Variable", Georgia, "Times New Roman", serif;
+}
+
+/* ==========================================================================
+   Editorial Navigation Link Underline (scaleX in Cobalt Blue #1A3F7A)
+   ========================================================================== */
+
+.nav-link-editorial {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.nav-link-editorial::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 1px;
+  background-color: var(--accent-primary);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-link-editorial:hover::after,
+.nav-link-editorial:focus-visible::after,
+.nav-link-editorial[data-active="true"]::after {
+  transform: scaleX(1);
+}
+
+/* ==========================================================================
+   Vertical Editorial Rail Label
+   ========================================================================== */
+
+.vertical-rail-label {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+/* ==========================================================================
+   Container Queries: Product Card Unit & Quick-Add Anchor
+   ========================================================================== */
+
+.product-card-unit {
+  container-type: inline-size;
+  position: relative;
+}
+
+.product-card-media {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--bg-surface);
+}
+
+.product-card-img-primary,
+.product-card-img-secondary {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.product-card-img-secondary {
+  opacity: 0;
+}
+
+.product-card-unit:hover .product-card-img-secondary,
+.product-card-unit:focus-within .product-card-img-secondary {
+  opacity: 1;
+}
+
+.product-card-unit:hover .product-card-img-primary,
+.product-card-unit:hover .product-card-img-secondary {
+  transform: scale(1.035);
+}
+
+.quick-add-cq {
+  position: absolute;
+  top: calc(100cqw - 52px);
+  right: 12px;
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 2px;
+  background-color: rgba(246, 245, 240, 0.94);
+  color: var(--ink-primary);
+  border: 1px solid var(--hairline);
+  backdrop-filter: blur(8px);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.25s ease, transform 0.25s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.product-card-unit:hover .quick-add-cq,
+.product-card-unit:focus-within .quick-add-cq,
+.quick-add-cq:focus-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.quick-add-cq:hover {
+  background-color: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: #F6F5F0;
+}
+
+@container (max-width: 240px) {
+  .quick-add-cq {
+    top: calc(100cqw - 46px);
+    right: 8px;
+    height: 34px;
+    padding: 0 10px;
+  }
+
+  .quick-add-cq-label {
+    display: none;
+  }
+}
+
+@media (hover: none) {
+  .quick-add-cq {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   Scroll-Snap Product Gallery
+   ========================================================================== */
+
+.snap-gallery {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.snap-gallery::-webkit-scrollbar {
+  display: none;
+}
+
+.snap-gallery-slide {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+/* ==========================================================================
+   Numbered Steps with Cobalt Marker
+   ========================================================================== */
+
+.kalenza-steps {
+  list-style: decimal-leading-zero;
+  padding-left: 1.85rem;
+}
+
+.kalenza-steps > li::marker {
+  color: var(--accent-primary);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   Marquee (38s, hover pause, reduced-motion safe)
+   ========================================================================== */
+
+@keyframes kalenza-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-viewport {
+  overflow: hidden;
+  width: 100%;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: kalenza-marquee 38s linear infinite;
+  will-change: transform;
+}
+
+.marquee-viewport:hover .marquee-track,
+.marquee-viewport:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+/* ==========================================================================
+   Native Modal <dialog> (Top Layer + Scroll Containment)
+   ========================================================================== */
+
+dialog:modal {
+  overscroll-behavior: contain;
+  color: var(--ink-primary);
+  background-color: var(--bg-base);
+  border: 1px solid var(--hairline);
+  margin: auto;
+  padding: 0;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgba(20, 25, 35, 0.42);
+  backdrop-filter: blur(4px);
+}
+
+dialog.dialog-drawer:modal {
+  margin: 0 0 0 auto;
+  height: 100dvh;
+  max-height: 100dvh;
+  width: min(100vw, 440px);
+  max-width: 100vw;
+  border-top: 0;
+  border-right: 0;
+  border-bottom: 0;
+}
+
+/* ==========================================================================
+   Native <details> Accordion (+ rotating 45deg)
+   ========================================================================== */
+
+details.kalenza-accordion {
+  border-bottom: 1px solid var(--hairline);
+}
+
+details.kalenza-accordion > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.15rem 0;
+  cursor: pointer;
+  color: var(--ink-primary);
+  font-weight: 500;
+}
+
+details.kalenza-accordion > summary::-webkit-details-marker {
+  display: none;
+}
+
+details.kalenza-accordion > summary::after {
+  content: "+";
+  flex-shrink: 0;
+  font-size: 1.25rem;
+  line-height: 1;
+  font-weight: 400;
+  color: var(--ink-muted);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease;
+}
+
+details.kalenza-accordion[open] > summary::after {
+  transform: rotate(45deg);
+  color: var(--accent-primary);
+}
+
+details.kalenza-accordion::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+details.kalenza-accordion:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  details.kalenza-accordion::details-content {
+    transition: block-size 0.28s ease, content-visibility 0.28s ease;
+    transition-behavior: allow-discrete;
+  }
+}
+
+/* ==========================================================================
+   Reduced Motion Safeguards
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+
+  .product-card-img-primary,
+  .product-card-img-secondary,
+  .quick-add-cq,
+  .nav-link-editorial::after,
+  details.kalenza-accordion > summary::after {
+    transition: none;
+  }
+
+  .product-card-unit:hover .product-card-img-primary,
+  .product-card-unit:hover .product-card-img-secondary {
+    transform: none;
+  }
+}
