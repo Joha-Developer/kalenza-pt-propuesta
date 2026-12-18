@@ -15,98 +15,143 @@ if (!fs.existsSync(indexPath)) {
 const templateHtml = fs.readFileSync(indexPath, 'utf8');
 
 const ROUTES = [
-  // 9 Produtos
+  // 17 Produtos
   {
-    route: 'blenderpro',
-    title: 'BlenderPro: Liquidificador Portátil Sem Fios — Kalenza Portugal',
-    description: 'Liquidificador portátil sem fios com carregamento USB e copo de 450 ml. Envio gratuito em 48–72h úteis e pagamento na entrega.',
+    route: 'byemold',
+    title: 'Gel ByeMold 100 ml — Removedor de Bolor e Fungos — Kalenza Portugal',
+    description: 'Fórmula em gel concentrado de alta aderência para juntas, silicone, azulejos e cantos húmidos. Envio gratuito em 48–72h úteis.',
   },
   {
-    route: 'cleantabs',
-    title: 'CleanTabs: Pastilhas Desincrustantes para Máquina de Lavar Roupa — Kalenza Portugal',
-    description: 'Limpeza profunda do tambor e tubagens contra calcário, resíduos e maus odores. Packs de 20, 40 e 80 pastilhas.',
+    route: 'amparo',
+    title: 'Amparo™ — Ténis Ortopédicos com Velcro — Kalenza Portugal',
+    description: 'Ténis em camurça macia com biqueira larga, palmilha ortopédica estabilizadora e fecho em velcro (36–41).',
   },
   {
-    route: 'aerostep',
-    title: 'AeroStep™ Pro: Sapatilhas de Plataforma Ultraligeiras — Kalenza Portugal',
-    description: 'Calçado ortopédico respirável com amortecimento ergonómico e biqueira ampla. Tamanhos 36 a 41.',
+    route: 'brasa',
+    title: 'Brasa · Churrasqueira portátil a carvão — Kalenza Portugal',
+    description: 'Grelhador portátil a carvão para uso exclusivo ao ar livre — terraço, jardim, varanda ventilada ou campismo.',
   },
   {
-    route: 'aurena',
-    title: 'Auréna: Gorro Térmico 3 em 1 — Kalenza Portugal',
-    description: 'Proteção térmica corta-vento que combina gorro, gola e proteção facial ergonómica em Preto, Bege e Cinzento Escuro.',
+    route: 'mandaled',
+    title: 'MandaLed — Lâmpada Solar com Efeito Mandala — Kalenza Portugal',
+    description: 'Projeção geométrica automática ao anoitecer com carregamento 100% solar e proteção exterior IP65.',
   },
   {
-    route: 'beautynails',
-    title: 'BeautyNails: Aplicadores Profissionais de Verniz — Kalenza Portugal',
-    description: 'Canetas de verniz de alta precisão para manicure impecável sem manchas nem excessos.',
+    route: 'comfybots',
+    title: 'ComfyBots — Botas de Pele com Forro Polar — Kalenza Portugal',
+    description: 'Pele impermeável, forro térmico polar e palmilha ortopédica removível para o inverno (tamanhos 36–41).',
   },
   {
-    route: 'bluecover',
-    title: 'BlueCover: Lona Impermeável Reforçada — Kalenza Portugal',
-    description: 'Proteção estanque de alta densidade com cantos reforçados e ilhós galvanizados em 4 medidas reais.',
+    route: 'freshsofa',
+    title: 'FreshSofa — Capa Refrescante Premium para Sofá — Kalenza Portugal',
+    description: 'Microfibra acolchoada de 3 camadas resistente a líquidos, pelos e arranhões para sofás de 2, 3 e 4 lugares.',
+  },
+  {
+    route: 'noel',
+    title: 'Noel — Árvore de Natal Dobrável Pré-Decorada — Kalenza Portugal',
+    description: 'Sistema pop-up montado em menos de 2 minutos com 30 bolas incluídas e dobragem plana (150 cm / 180 cm).',
+  },
+  {
+    route: 'artbundle',
+    title: 'ArtBundle — Marcadores Pincel de Tinta Acrílica — Kalenza Portugal',
+    description: 'Sistema Free-Ink com ponta pincel flexível (0,5–4 mm), tinta à base de água EN71 e secagem rápida.',
+  },
+  {
+    route: 'crystalserum',
+    title: 'CrystalSerum — Revestimento Cerâmico Avançado 9H — Kalenza Portugal',
+    description: 'Nanocerâmica SiO₂ de 100 ml com brilho espelhado, efeito hidrofóbico e proteção até 12 meses.',
+  },
+  {
+    route: 'eyeprint',
+    title: 'EyePrint™ — Eyeliner Carimbo Perfeito Instantâneo — Kalenza Portugal',
+    description: 'Caneta dupla com carimbo simétrico esquerdo e direito e ponta delineadora à prova de água.',
+  },
+  {
+    route: 'buzzoff',
+    title: 'BuzzOff™ — Repelente Elétrico de Pragas Domésticas — Kalenza Portugal',
+    description: 'Ondas ultrassónicas silenciosas (22–65 kHz) até 120 m², sem químicos nem recargas.',
+  },
+  {
+    route: 'aubry',
+    title: 'Aubry — Sementes de Aubrieta «O Manto de Deus» — Kalenza Portugal',
+    description: 'Sementes perenes tapizantes de cor roxa uniforme resistentes ao sol e solos rochosos.',
+  },
+  {
+    route: 'loom',
+    title: 'Loom — Painel Luminoso Inteligente para Leitura — Kalenza Portugal',
+    description: 'Acrílico ótico sem cintilação que ilumina apenas a página do livro com luz quente regulável USB-C.',
+  },
+  {
+    route: 'core',
+    title: 'Core™ — Almofada de Descompressão Ortopédica — Kalenza Portugal',
+    description: 'Espuma viscoelástica AeroTech com recorte para cóccix, alinhamento pélvico e capa 3D lavável.',
+  },
+  {
+    route: 'barkstop',
+    title: 'BarkStop — Dispositivo Tranquilizador Antilatidos — Kalenza Portugal',
+    description: 'Treino portátil com ondas ultrassónicas 100% inofensivas, 90 g, lanterna LED e bateria USB.',
   },
   {
     route: 'cutterpro',
-    title: 'CutterPro: Cortador de Precisão para Berbequim — Kalenza Portugal',
-    description: 'Adaptador de corte metálico com dupla roda para chapas, aço, cobre e alumínio.',
+    title: 'CutterPro — Cortador de Precisão para Berbequim — Kalenza Portugal',
+    description: 'Dupla roda de corte em aço temperado compatível com berbequins elétricos comuns.',
   },
   {
-    route: 'airtire',
-    title: 'AirTire: Válvulas de Monitorização da Pressão dos Pneus — Kalenza Portugal',
-    description: 'Indicador visual imediato de pressão por código de cores com núcleo em cobre.',
-  },
-  {
-    route: 'adaptatv',
-    title: 'AdaptaTV: Cabo de Ligação Instantânea 4K 60 Hz — Kalenza Portugal',
-    description: 'Transmissão direta do telemóvel para o televisor em Ultra HD 4K com carregamento simultâneo.',
+    route: 'drayvortex',
+    title: 'DrayVortex — Escova Elétrica Desincrustante Sem Fios — Kalenza Portugal',
+    description: 'Motor rotativo de alto binário sem fios com cabeças intercambiáveis em nylon e 90 min de bateria.',
   },
 
-  // 9 Categorias
+  // 10 Categorias
   {
-    route: 'categoria/cozinha',
-    title: 'Cozinha — Kalenza Portugal',
-    description: 'Preparação rápida e funcional sem cabos nem complicações na bancada.',
-  },
-  {
-    route: 'categoria/limpeza',
-    title: 'Limpeza — Kalenza Portugal',
-    description: 'Manutenção eficaz para eletrodomésticos durarem mais e funcionarem melhor.',
+    route: 'categoria/casa-e-limpeza',
+    title: 'Casa e Limpeza — Kalenza Portugal',
+    description: 'Soluções eficazes para juntas, humidade, grelhados ao ar livre e organização doméstica.',
   },
   {
     route: 'categoria/calcado-ortopedico',
     title: 'Calçado Ortopédico — Kalenza Portugal',
-    description: 'Amortecimento anatómico e leveza estrutural para longas caminhadas diárias.',
+    description: 'Apoio plantar anatómico e leveza estrutural para caminhar com mais conforto.',
   },
   {
-    route: 'categoria/cuidados-posturais',
-    title: 'Cuidados Posturais — Kalenza Portugal',
-    description: 'Proteção térmica e ergonomia pensadas para conforto prolongado no exterior.',
+    route: 'categoria/para-ela',
+    title: 'Para ela — Kalenza Portugal',
+    description: 'Acessórios práticos, precisão diária e cuidado pensado ao detalhe.',
   },
   {
-    route: 'categoria/maquilhagem',
-    title: 'Maquilhagem — Kalenza Portugal',
-    description: 'Precisão de salão em formato ergonómico para resultados limpos em casa.',
+    route: 'categoria/sementes',
+    title: 'Sementes — Kalenza Portugal',
+    description: 'Variedades selecionadas de ciclo perene para muros, taludes e jardim.',
   },
   {
     route: 'categoria/jardinagem',
     title: 'Jardinagem — Kalenza Portugal',
-    description: 'Materiais reforçados e impermeáveis para proteger equipamentos todo o ano.',
+    description: 'Iluminação solar autónoma e soluções resistentes para o exterior.',
   },
   {
-    route: 'categoria/bricolage',
-    title: 'Bricolage — Kalenza Portugal',
-    description: 'Acessórios de corte limpo que multiplicam a precisão das suas ferramentas.',
-  },
-  {
-    route: 'categoria/para-o-seu-veiculo',
-    title: 'Para o seu veículo — Kalenza Portugal',
-    description: 'Monitorização mecânica imediata para conduzir com maior segurança.',
+    route: 'categoria/cuidados-pessoais',
+    title: 'Cuidados Pessoais — Kalenza Portugal',
+    description: 'Ergonomia, alívio postural e bem-estar no trabalho ou em viagem.',
   },
   {
     route: 'categoria/tecnologia',
     title: 'Tecnologia — Kalenza Portugal',
-    description: 'Ligação direta 4K e carregamento simultâneo sem adaptadores nem atrasos.',
+    description: 'Objetos luminosos e acessórios sem fios concebidos para o uso diário.',
+  },
+  {
+    route: 'categoria/para-o-seu-veiculo',
+    title: 'Para o seu veículo — Kalenza Portugal',
+    description: 'Proteção nanocerâmica hidrofóbica e cuidado duradouro da pintura.',
+  },
+  {
+    route: 'categoria/para-o-seu-animal',
+    title: 'Para o seu animal — Kalenza Portugal',
+    description: 'Treino gentil, higiene e acessórios práticos para o dia a dia com cães.',
+  },
+  {
+    route: 'categoria/infantil',
+    title: 'Infantil — Kalenza Portugal',
+    description: 'Materiais criativos certificados, seguros e resistentes para os mais novos.',
   },
 
   // 10 Páginas Legais e de Apoio

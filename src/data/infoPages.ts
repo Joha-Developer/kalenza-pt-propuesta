@@ -93,7 +93,7 @@ export const INFO_PAGES: InfoPageData[] = [
         bullets: [
           'O artigo deve ser devolvido sem sinais de uso prolongado, completo e na embalagem original.',
           'Para iniciar o pedido, envie mensagem para info@kalenza-pt.com indicando o número da encomenda.',
-          'No caso de calçado (AeroStep™ Pro), efetuamos troca direta de numeração sujeita a disponibilidade.',
+          'No caso de calçado (Amparo™ e ComfyBots), efetuamos troca direta de numeração sujeita a disponibilidade.',
         ],
       },
       {

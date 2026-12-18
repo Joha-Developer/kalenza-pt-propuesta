@@ -233,7 +233,7 @@ function ProductPageContent({
             </div>
 
             {/* Thumbnail Strip */}
-            <div className="mt-3 grid grid-cols-5 gap-2.5">
+            <div className={`mt-3 grid gap-2.5 ${product.images.length >= 6 ? 'grid-cols-6' : 'grid-cols-5'}`}>
               {product.images.map((img, idx) => {
                 const isSelected = idx === activeImageIndex;
                 return (
@@ -310,7 +310,7 @@ function ProductPageContent({
               <div className="mt-6">
                 <div className="flex items-baseline justify-between text-[12.5px]">
                   <span className="font-semibold uppercase tracking-[0.1em] text-[var(--ink-muted)]">
-                    Cor
+                    {product.variants.colorsLabel ?? 'Cor'}
                   </span>
                   <span className="font-medium text-[var(--ink-primary)]">{selectedColor}</span>
                 </div>

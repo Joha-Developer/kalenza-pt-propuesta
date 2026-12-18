@@ -96,7 +96,7 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Procure por BlenderPro, sapatilhas, lona, berbequim..."
+              placeholder="Procure por ByeMold, Brasa, ténis, berbequim..."
               autoFocus
               className="w-full bg-transparent text-[15px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)]/70 focus:outline-none"
             />

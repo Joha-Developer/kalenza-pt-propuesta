@@ -55,7 +55,7 @@ export function HomePage({ onOpenCart }: HomePageProps) {
             </h1>
 
             <p className="mt-6 max-w-lg text-[15.5px] leading-relaxed text-[var(--ink-muted)] sm:text-[16.5px]">
-              Nove artigos práticos escolhidos pela durabilidade e utilidade real em casa, no jardim ou em viagem — entregues em 48–72 horas úteis em Portugal, com pagamento à chegada.
+              Dezassete artigos práticos escolhidos pela durabilidade e utilidade real em casa, no jardim ou em viagem — entregues em 48–72 horas úteis em Portugal, com pagamento à chegada.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-6">
@@ -165,7 +165,7 @@ export function HomePage({ onOpenCart }: HomePageProps) {
               onClick={() => setShowAllProducts((prev) => !prev)}
               className="cursor-pointer rounded-[2px] border border-[#141923] bg-transparent px-7 py-3 text-[12.5px] font-semibold uppercase tracking-[0.1em] text-[var(--ink-primary)] transition-colors hover:bg-[#141923] hover:text-[#F6F5F0]"
             >
-              {showAllProducts ? 'Mostrar seleção inicial (4)' : 'Ver toda a coleção (9)'}
+              {showAllProducts ? 'Mostrar seleção inicial (4)' : `Ver toda a coleção (${PRODUCTS.length})`}
             </button>
           </div>
         </div>
@@ -177,7 +177,7 @@ export function HomePage({ onOpenCart }: HomePageProps) {
           <div className="mb-10 flex items-baseline justify-between border-b border-[var(--hairline)] pb-5">
             <div>
               <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#1A3F7A]">
-                Índice completo · 01 a 09
+                Índice completo · 01 a {String(CATEGORIES.length).padStart(2, '0')}
               </p>
               <h2 className="font-editorial mt-2 text-[clamp(2rem,3.6vw,3rem)] font-normal leading-tight tracking-[-0.025em] text-[var(--ink-primary)]">
                 Explore por categoria
