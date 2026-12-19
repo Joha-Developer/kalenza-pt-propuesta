@@ -496,14 +496,14 @@ function ProductPageContent({
             </div>
 
             <div className="lg:col-span-7">
-              <div className="aspect-[16/10] w-full overflow-hidden bg-[var(--bg-elevated)]">
+              <div className="mx-auto aspect-square w-full max-w-[540px] overflow-hidden bg-[var(--bg-elevated)]">
                 <img
                   src={assetUrl(
                     product.images[product.editorialMoments[0].imageIndex] ?? product.images[0]
                   )}
                   alt={product.editorialMoments[0].title}
-                  width={960}
-                  height={600}
+                  width={540}
+                  height={540}
                   loading="lazy"
                   className="h-full w-full object-cover"
                 />
@@ -518,11 +518,11 @@ function ProductPageContent({
                 key={moment.eyebrow}
                 className={`flex flex-col gap-6 ${idx === 1 ? 'lg:flex-col-reverse' : ''}`}
               >
-                <div className="aspect-[4/3] w-full overflow-hidden bg-[var(--bg-elevated)]">
+                <div className="mx-auto aspect-square w-full max-w-[540px] overflow-hidden bg-[var(--bg-elevated)]">
                   <img
                     src={assetUrl(product.images[moment.imageIndex] ?? product.images[0])}
                     alt={moment.title}
-                    width={720}
+                    width={540}
                     height={540}
                     loading="lazy"
                     className="h-full w-full object-cover"

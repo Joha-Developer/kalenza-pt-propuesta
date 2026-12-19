@@ -330,17 +330,17 @@ export function HomePage({ onOpenCart }: HomePageProps) {
 
             {/* Clean Editorial Photo */}
             <div className="lg:col-span-7">
-              <div className="aspect-[4/3] w-full overflow-hidden bg-[var(--bg-surface)]">
+              <div className="mx-auto aspect-square w-full max-w-[520px] overflow-hidden bg-[var(--bg-surface)]">
                 <img
                   src={assetUrl(activeStory.image)}
                   alt={activeStory.caption}
-                  width={920}
-                  height={690}
+                  width={520}
+                  height={520}
                   loading="lazy"
                   className="h-full w-full object-cover"
                 />
               </div>
-              <p className="mt-3 text-[12px] uppercase tracking-[0.12em] text-[var(--ink-muted)]">
+              <p className="mx-auto mt-3 max-w-[520px] text-[12px] uppercase tracking-[0.12em] text-[var(--ink-muted)]">
                 {activeStory.caption}
               </p>
             </div>
