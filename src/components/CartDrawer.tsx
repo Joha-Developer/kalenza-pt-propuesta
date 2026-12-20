@@ -67,26 +67,26 @@ export function CartDrawer({ isOpen, onClose, onCheckout }: CartDrawerProps) {
       closedby="any"
       aria-labelledby="cart-drawer-title"
       data-lenis-prevent
-      className="dialog-drawer bg-[#F6F5F0]"
+      className="dialog-drawer bg-[#F3F1EA]"
     >
       <div className="flex h-full max-h-[100dvh] flex-col">
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-[var(--hairline)] px-6 py-4">
+        <div className="flex items-center justify-between border-b border-[var(--kz-hairline)] bg-[#F3F1EA] px-6 py-4">
           <div className="flex items-baseline gap-2.5">
             <h2
               id="cart-drawer-title"
-              className="font-editorial text-[1.4rem] font-normal tracking-[-0.02em] text-[var(--ink-primary)]"
+              className="kz-display text-[1.45rem] font-normal tracking-[-0.02em] text-[#11241E]"
             >
               O seu cesto
             </h2>
-            <span className="text-[12px] tabular-nums text-[var(--ink-muted)]">
+            <span className="kz-data text-[12px] text-[#3D524B]">
               ({totalItems})
             </span>
           </div>
           <button
             type="button"
             onClick={() => close()}
-            className="inline-flex h-11 w-11 cursor-pointer items-center justify-center text-[var(--ink-muted)] transition-colors hover:text-[var(--ink-primary)]"
+            className="inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center text-[#3D524B] transition-colors hover:text-[#11241E]"
             aria-label="Fechar cesto"
           >
             <X className="h-4 w-4" />
@@ -96,12 +96,12 @@ export function CartDrawer({ isOpen, onClose, onCheckout }: CartDrawerProps) {
         {/* Scrollable Body */}
         <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain touch-pan-y px-6 py-5">
           {items.length === 0 ? (
-            <div className="border-b border-[var(--hairline)] py-10 text-center">
-              <p className="font-editorial text-xl text-[var(--ink-primary)]">
+            <div className="border-b border-[var(--kz-hairline)] py-10 text-center">
+              <p className="kz-display text-xl text-[#11241E]">
                 O seu cesto está vazio.
               </p>
-              <p className="mt-2 text-[13.5px] text-[var(--ink-muted)]">
-                Explore os objetos práticos com entrega rápida em Portugal e pagamento à chegada.
+              <p className="mt-2 text-[13.5px] text-[#3D524B]">
+                Explore a seleção de objetos práticos com entrega em Portugal e pagamento à chegada.
               </p>
               <button
                 type="button"
@@ -109,21 +109,21 @@ export function CartDrawer({ isOpen, onClose, onCheckout }: CartDrawerProps) {
                   close();
                   navigate('/#catalogo');
                 }}
-                className="mt-5 inline-flex cursor-pointer items-center justify-center rounded-[2px] bg-[#1A3F7A] px-5 py-2.5 text-[12.5px] font-semibold uppercase tracking-[0.08em] text-[#F6F5F0] transition-colors hover:bg-[#132F5C]"
+                className="kz-btn mt-6 inline-flex min-h-11 cursor-pointer items-center justify-center bg-[#7B1E32] px-6 text-[12.5px] font-medium uppercase tracking-[0.08em] text-[#FAF9F5] transition-colors hover:bg-[#5E1525]"
               >
-                Ver seleção
+                <span>Ver coleção</span>
               </button>
             </div>
           ) : (
             <>
-              <div className="mb-5 flex items-center gap-2.5 border border-[var(--hairline)] bg-[var(--bg-surface)] px-3.5 py-2.5 text-[12.5px] text-[var(--ink-primary)]">
-                <Truck className="h-4 w-4 shrink-0 text-[#1A3F7A]" aria-hidden="true" />
+              <div className="mb-5 flex items-center gap-2.5 border border-[var(--kz-hairline)] bg-[#FAF9F5] px-3.5 py-2.5 text-[12.5px] text-[#11241E]">
+                <Truck className="h-4 w-4 shrink-0 text-[#7B1E32]" aria-hidden="true" />
                 <span>
                   Previsão de entrega: <strong>{timeline.estimatedRange}</strong>
                 </span>
               </div>
 
-              <ul className="divide-y divide-[var(--hairline)]">
+              <ul className="divide-y divide-[var(--kz-hairline)]">
                 {items.map((item) => (
                   <li key={item.id} className="flex gap-4 py-4">
                     <button
@@ -132,7 +132,7 @@ export function CartDrawer({ isOpen, onClose, onCheckout }: CartDrawerProps) {
                         close();
                         navigate(`/${item.slug}`);
                       }}
-                      className="h-20 w-20 shrink-0 cursor-pointer overflow-hidden bg-[var(--bg-surface)]"
+                      className="h-20 w-20 shrink-0 cursor-pointer overflow-hidden border border-[var(--kz-hairline)] bg-[#FAF9F5]"
                       aria-label={`Ver ${item.title}`}
                     >
                       <img
@@ -153,52 +153,52 @@ export function CartDrawer({ isOpen, onClose, onCheckout }: CartDrawerProps) {
                               close();
                               navigate(`/${item.slug}`);
                             }}
-                            className="cursor-pointer text-left text-[14px] font-medium text-[var(--ink-primary)] hover:text-[#1A3F7A]"
+                            className="min-h-11 cursor-pointer text-left text-[14px] font-medium text-[#11241E] hover:text-[#7B1E32]"
                           >
                             {item.title}
                           </button>
                           <button
                             type="button"
                             onClick={() => removeItem(item.id)}
-                            className="inline-flex min-h-[44px] min-w-[44px] shrink-0 cursor-pointer items-center justify-center text-[var(--ink-muted)] transition-colors hover:text-[var(--ink-primary)] sm:h-9 sm:w-9 sm:min-h-0 sm:min-w-0"
+                            className="inline-flex min-h-11 min-w-11 shrink-0 cursor-pointer items-center justify-center text-[#3D524B] transition-colors hover:text-[#7B1E32]"
                             aria-label={`Remover ${item.title}`}
                           >
-                            <Trash2 className="h-3.5 w-3.5" />
+                            <Trash2 className="h-4 w-4" />
                           </button>
                         </div>
 
                         {item.variantLabel && (
-                          <p className="mt-0.5 text-[12px] text-[var(--ink-muted)]">
+                          <p className="text-[12px] text-[#3D524B]">
                             {item.variantLabel}
                           </p>
                         )}
                       </div>
 
-                      <div className="mt-3 flex items-center justify-between">
-                        <div className="inline-flex items-center border border-[var(--hairline)] bg-[#F6F5F0]">
+                      <div className="mt-3 flex items-center justify-between gap-2">
+                        <div className="inline-flex items-center border border-[var(--kz-control-border)] bg-[#FAF9F5]">
                           <button
                             type="button"
                             onClick={() => updateQuantity(item.id, item.quantity - 1)}
-                            className="flex h-9 w-9 min-w-[36px] cursor-pointer items-center justify-center text-[var(--ink-primary)] hover:bg-[var(--bg-surface)]"
+                            className="flex min-h-11 min-w-11 cursor-pointer items-center justify-center text-[#11241E] transition-colors hover:bg-[#EAE6DA]"
                             aria-label="Diminuir quantidade"
                           >
-                            <Minus className="h-3 w-3" />
+                            <Minus className="h-3.5 w-3.5" />
                           </button>
-                          <span className="min-w-[26px] text-center text-[12.5px] font-medium tabular-nums">
+                          <span className="kz-data min-w-[28px] text-center text-[13px] font-medium text-[#11241E]">
                             {item.quantity}
                           </span>
                           <button
                             type="button"
                             onClick={() => updateQuantity(item.id, item.quantity + 1)}
-                            className="flex h-9 w-9 min-w-[36px] cursor-pointer items-center justify-center text-[var(--ink-primary)] hover:bg-[var(--bg-surface)]"
+                            className="flex min-h-11 min-w-11 cursor-pointer items-center justify-center text-[#11241E] transition-colors hover:bg-[#EAE6DA]"
                             aria-label="Aumentar quantidade"
                           >
-                            <Plus className="h-3 w-3" />
+                            <Plus className="h-3.5 w-3.5" />
                           </button>
                         </div>
 
-                        <div className="text-right tabular-nums">
-                          <span className="text-[14px] font-semibold text-[var(--ink-primary)]">
+                        <div className="kz-data text-right">
+                          <span className="text-[14px] font-medium text-[#11241E]">
                             {formatEUR(item.price * item.quantity)}
                           </span>
                         </div>
@@ -209,46 +209,46 @@ export function CartDrawer({ isOpen, onClose, onCheckout }: CartDrawerProps) {
               </ul>
 
               {/* Shipping Mode */}
-              <div className="mt-5 border-t border-[var(--hairline)] pt-4">
-                <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--ink-muted)]">
+              <div className="mt-5 border-t border-[var(--kz-hairline)] pt-4">
+                <p className="mb-2 text-[11.5px] font-medium uppercase tracking-[0.12em] text-[#3D524B]">
                   Modalidade de envio
                 </p>
                 <div className="grid grid-cols-2 gap-2">
                   <button
                     type="button"
                     onClick={() => setShippingMethod('standard')}
-                    className={`cursor-pointer border px-3 py-2 text-left text-[12px] transition-colors ${
+                    className={`min-h-11 cursor-pointer border px-3 py-2 text-left text-[12px] transition-colors ${
                       shippingMethod === 'standard'
-                        ? 'border-[#1A3F7A] bg-[#1A3F7A]/6 text-[var(--ink-primary)]'
-                        : 'border-[var(--hairline)] text-[var(--ink-muted)] hover:border-[var(--ink-primary)]'
+                        ? 'border-[#7B1E32] bg-[#FAF9F5] text-[#11241E]'
+                        : 'border-[var(--kz-hairline)] bg-[#F3F1EA] text-[#3D524B] hover:border-[#11241E]'
                     }`}
                   >
-                    <span className="block font-semibold text-[var(--ink-primary)]">
-                      Gratuito · 48–72h
+                    <span className="block font-semibold text-[#11241E]">
+                      Gratuito · 48–72 h
                     </span>
-                    <span>0,00 €</span>
+                    <span className="kz-data">0,00 €</span>
                   </button>
 
                   <button
                     type="button"
                     onClick={() => setShippingMethod('express')}
-                    className={`cursor-pointer border px-3 py-2 text-left text-[12px] transition-colors ${
+                    className={`min-h-11 cursor-pointer border px-3 py-2 text-left text-[12px] transition-colors ${
                       shippingMethod === 'express'
-                        ? 'border-[#1A3F7A] bg-[#1A3F7A]/6 text-[var(--ink-primary)]'
-                        : 'border-[var(--hairline)] text-[var(--ink-muted)] hover:border-[var(--ink-primary)]'
+                        ? 'border-[#7B1E32] bg-[#FAF9F5] text-[#11241E]'
+                        : 'border-[var(--kz-hairline)] bg-[#F3F1EA] text-[#3D524B] hover:border-[#11241E]'
                     }`}
                   >
-                    <span className="block font-semibold text-[var(--ink-primary)]">
-                      Expresso · 24–48h
+                    <span className="block font-semibold text-[#11241E]">
+                      Expresso · 24–48 h
                     </span>
-                    <span>+1,99 €</span>
+                    <span className="kz-data">+1,99 €</span>
                   </button>
                 </div>
               </div>
 
               {/* Compact Payment Method Selector (grid-cols-3) */}
               <div className="mt-4">
-                <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--ink-muted)]">
+                <p className="mb-2 text-[11.5px] font-medium uppercase tracking-[0.12em] text-[#3D524B]">
                   Método de pagamento
                 </p>
                 <div className="grid grid-cols-3 gap-2">
@@ -259,10 +259,10 @@ export function CartDrawer({ isOpen, onClose, onCheckout }: CartDrawerProps) {
                         key={option.value}
                         type="button"
                         onClick={() => setPaymentMethod(option.value)}
-                        className={`cursor-pointer border px-2 py-2 text-center text-[11.5px] font-medium transition-colors ${
+                        className={`min-h-11 cursor-pointer border px-2 py-2 text-center text-[11.5px] font-medium transition-colors ${
                           active
-                            ? 'border-[#1A3F7A] bg-[#1A3F7A] text-[#F6F5F0]'
-                            : 'border-[var(--hairline)] bg-[var(--bg-surface)] text-[var(--ink-primary)] hover:border-[#1A3F7A]'
+                            ? 'border-[#7B1E32] bg-[#7B1E32] text-[#FAF9F5]'
+                            : 'border-[var(--kz-hairline)] bg-[#FAF9F5] text-[#11241E] hover:border-[#7B1E32]'
                         }`}
                       >
                         {option.shortLabel}
@@ -274,9 +274,9 @@ export function CartDrawer({ isOpen, onClose, onCheckout }: CartDrawerProps) {
             </>
           )}
 
-          {/* Dynamic Suggestions */}
-          <div className="mt-7 border-t border-[var(--hairline)] pt-5">
-            <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--ink-muted)]">
+          {/* Dynamic 1:1 Suggestions */}
+          <div className="mt-7 border-t border-[var(--kz-hairline)] pt-5">
+            <p className="mb-3 text-[11.5px] font-medium uppercase tracking-[0.12em] text-[#3D524B]">
               Sugestões para si
             </p>
             <div className="space-y-3">
@@ -292,21 +292,21 @@ export function CartDrawer({ isOpen, onClose, onCheckout }: CartDrawerProps) {
                 return (
                   <div
                     key={product.slug}
-                    className="flex items-center justify-between gap-3 border border-[var(--hairline)] bg-[var(--bg-surface)] p-2.5"
+                    className="flex items-center justify-between gap-3 border border-[var(--kz-hairline)] bg-[#FAF9F5] p-2.5"
                   >
                     <div className="flex min-w-0 items-center gap-3">
                       <img
                         src={assetUrl(product.images[0])}
                         alt={product.shortTitle}
-                        width={48}
-                        height={48}
-                        className="h-12 w-12 shrink-0 object-cover"
+                        width={52}
+                        height={52}
+                        className="aspect-square h-13 w-13 shrink-0 border border-[var(--kz-hairline)] bg-[#F3F1EA] object-cover"
                       />
                       <div className="min-w-0">
-                        <p className="truncate text-[13px] font-medium text-[var(--ink-primary)]">
+                        <p className="truncate text-[13px] font-medium text-[#11241E]">
                           {product.shortTitle}
                         </p>
-                        <p className="text-[12px] tabular-nums text-[var(--ink-muted)]">
+                        <p className="kz-data text-[12px] text-[#3D524B]">
                           {formatEUR(price)}
                         </p>
                       </div>
@@ -326,7 +326,7 @@ export function CartDrawer({ isOpen, onClose, onCheckout }: CartDrawerProps) {
                           quantity: 1,
                         })
                       }
-                      className="min-h-[40px] shrink-0 cursor-pointer border border-[var(--ink-primary)] px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--ink-primary)] transition-colors hover:bg-[#141923] hover:text-[#F6F5F0]"
+                      className="min-h-11 shrink-0 cursor-pointer border border-[#11241E] bg-[#F3F1EA] px-3.5 text-[11px] font-medium uppercase tracking-[0.06em] text-[#11241E] transition-colors hover:border-[#7B1E32] hover:bg-[#7B1E32] hover:text-[#FAF9F5]"
                     >
                       Adicionar
                     </button>
@@ -339,30 +339,30 @@ export function CartDrawer({ isOpen, onClose, onCheckout }: CartDrawerProps) {
 
         {/* Footer Summary */}
         {items.length > 0 && (
-          <div className="border-t border-[var(--hairline)] bg-[#EDEBE3] px-6 py-4">
+          <div className="border-t border-[var(--kz-hairline-strong)] bg-[#EAE6DA] px-6 py-4">
             <div className="space-y-1.5 text-[13px]">
-              <div className="flex justify-between text-[var(--ink-muted)]">
+              <div className="flex justify-between text-[#3D524B]">
                 <span>Subtotal</span>
-                <span className="tabular-nums">{formatEUR(subtotal)}</span>
+                <span className="kz-data">{formatEUR(subtotal)}</span>
               </div>
-              <div className="flex justify-between text-[var(--ink-muted)]">
-                <span>Envio ({shippingMethod === 'express' ? '24–48h' : '48–72h'})</span>
-                <span className="tabular-nums">
+              <div className="flex justify-between text-[#3D524B]">
+                <span>Envio ({shippingMethod === 'express' ? '24–48 h' : '48–72 h'})</span>
+                <span className="kz-data">
                   {shippingCost === 0 ? 'Gratuito' : formatEUR(shippingCost)}
                 </span>
               </div>
-              <div className="flex justify-between border-t border-[var(--hairline)] pt-2 text-[15px] font-semibold text-[var(--ink-primary)]">
+              <div className="flex justify-between border-t border-[var(--kz-hairline)] pt-2 text-[15px] font-semibold text-[#11241E]">
                 <span>Total ({paymentMethod})</span>
-                <span className="tabular-nums">{formatEUR(total)}</span>
+                <span className="kz-data">{formatEUR(total)}</span>
               </div>
             </div>
 
             <button
               type="button"
               onClick={handleCheckoutClick}
-              className="mt-4 w-full cursor-pointer rounded-[2px] bg-[#1A3F7A] px-5 py-3 text-[13px] font-semibold uppercase tracking-[0.08em] text-[#F6F5F0] transition-colors hover:bg-[#132F5C]"
+              className="kz-btn mt-4 min-h-12 w-full cursor-pointer bg-[#7B1E32] px-5 py-3 text-[13px] font-medium uppercase tracking-[0.08em] text-[#FAF9F5] transition-colors hover:bg-[#5E1525]"
             >
-              Finalizar encomenda
+              <span>Finalizar encomenda</span>
             </button>
           </div>
         )}

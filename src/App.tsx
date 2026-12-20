@@ -3,7 +3,6 @@ import { CartDrawer } from './components/CartDrawer';
 import { CodOrderModal, type DirectCheckoutItem } from './components/CodOrderModal';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
-import { SearchModal } from './components/SearchModal';
 import { useRouter } from './context/RouterContext';
 import { CategoryPage } from './pages/CategoryPage';
 import { HomePage } from './pages/HomePage';
@@ -14,7 +13,6 @@ import { ProductPage } from './pages/ProductPage';
 export default function App() {
   const { route } = useRouter();
   const [cartOpen, setCartOpen] = useState(false);
-  const [searchOpen, setSearchOpen] = useState(false);
   const [codOpen, setCodOpen] = useState(false);
   const [directItem, setDirectItem] = useState<DirectCheckoutItem | null>(null);
 
@@ -31,11 +29,8 @@ export default function App() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-[var(--bg-base)] text-[var(--ink-primary)]">
-      <Header
-        onOpenCart={handleOpenCart}
-        onOpenSearch={() => setSearchOpen(true)}
-      />
+    <div className="flex min-h-screen flex-col bg-[var(--kz-canvas)] text-[var(--kz-ink)]">
+      <Header onOpenCart={handleOpenCart} />
 
       <main className="flex-1">
         {route.type === 'home' && <HomePage onOpenCart={handleOpenCart} />}
@@ -61,11 +56,6 @@ export default function App() {
         isOpen={cartOpen}
         onClose={() => setCartOpen(false)}
         onCheckout={handleCartCheckout}
-      />
-
-      <SearchModal
-        isOpen={searchOpen}
-        onClose={() => setSearchOpen(false)}
       />
 
       <CodOrderModal

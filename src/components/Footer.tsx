@@ -1,4 +1,5 @@
 import { CATEGORIES } from '../data/products';
+import { INFO_PAGES } from '../data/infoPages';
 import { useRouter } from '../context/RouterContext';
 
 export function Footer() {
@@ -10,41 +11,48 @@ export function Footer() {
   };
 
   return (
-    <footer className="bg-[#141923] text-[#F6F5F0]">
-      <div className="mx-auto max-w-[1380px] px-5 py-16 sm:px-8 lg:px-10 lg:py-20">
-        <div className="grid grid-cols-1 gap-12 border-b border-white/12 pb-14 md:grid-cols-2 lg:grid-cols-4">
-          {/* Columna 1: Marca */}
-          <div>
+    <footer className="border-t border-[var(--kz-hairline-strong)] bg-[#EAE6DA] text-[#11241E]">
+      <div className="mx-auto max-w-[1380px] px-5 py-14 sm:px-8 lg:px-10 lg:py-20">
+        <div className="grid grid-cols-1 gap-10 border-b border-[var(--kz-hairline)] pb-12 lg:grid-cols-12 lg:gap-10">
+          {/* Bloco 1 (5fr): Marca & Contacto */}
+          <div className="lg:col-span-5">
             <a
               href={hrefFor('/')}
               onClick={(e) => handleLink(e, '/')}
-              className="inline-flex items-center gap-2 text-[#F6F5F0]"
+              className="inline-flex min-h-11 items-center text-[#11241E]"
             >
-              <span className="font-editorial text-[1.75rem] font-normal leading-none tracking-[-0.03em]">
-                kalenza
+              <span className="kz-display text-[1.45rem] font-medium leading-none tracking-[0.14em] uppercase">
+                KALENZA
               </span>
-              <span className="inline-block h-[6px] w-[6px] bg-[#93C5FD]" aria-hidden="true" />
             </a>
-            <p className="mt-4 max-w-xs text-[13.5px] leading-relaxed text-white/70">
-              Objetos práticos selecionados para a vida quotidiana em Portugal. Expedição rápida em 48–72 horas úteis com opção de pagamento na entrega.
+            <p className="mt-4 max-w-sm text-[14px] leading-relaxed text-[#3D524B]">
+              Objetos práticos de rigor para a casa, o jardim e o quotidiano em Portugal. Expedição rápida em 48–72 horas úteis com opção de pagamento na entrega.
             </p>
-            <p className="mt-5 text-[12px] uppercase tracking-[0.14em] text-[#93C5FD]">
-              info@kalenza-pt.com
-            </p>
+            <div className="mt-5 space-y-1.5 text-[13px]">
+              <p className="kz-data font-medium text-[#7B1E32]">
+                <a
+                  href="mailto:suporte@kalenza-pt.com"
+                  className="inline-flex min-h-11 items-center hover:underline underline-offset-4"
+                >
+                  suporte@kalenza-pt.com
+                </a>
+              </p>
+              <p className="text-[#3D524B]">Lisboa, Portugal</p>
+            </div>
           </div>
 
-          {/* Columna 2: Categorias */}
-          <div>
-            <h2 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/55">
+          {/* Bloco 2 (4fr): Índice de 10 Categorias (grid-cols-2) */}
+          <div className="lg:col-span-4">
+            <h2 className="kz-display text-[1.2rem] font-normal text-[#11241E]">
               Categorias
             </h2>
-            <ul className="mt-4 space-y-2.5 text-[13.5px]">
+            <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-1 text-[13.5px]">
               {CATEGORIES.map((category) => (
                 <li key={category.slug}>
                   <a
                     href={hrefFor(`/categoria/${category.slug}`)}
                     onClick={(e) => handleLink(e, `/categoria/${category.slug}`)}
-                    className="text-white/80 transition-colors hover:text-[#93C5FD]"
+                    className="inline-flex min-h-11 items-center text-[#3D524B] transition-colors hover:text-[#7B1E32]"
                   >
                     {category.name}
                   </a>
@@ -53,118 +61,40 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Columna 3: Apoio ao Cliente */}
-          <div>
-            <h2 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/55">
-              Apoio ao Cliente
+          {/* Bloco 3 (3fr): 10 Páginas Legais e Apoio PT */}
+          <div className="lg:col-span-3">
+            <h2 className="kz-display text-[1.2rem] font-normal text-[#11241E]">
+              Apoio e Informação Legal
             </h2>
-            <ul className="mt-4 space-y-2.5 text-[13.5px]">
-              <li>
-                <a
-                  href={hrefFor('/apoio-ao-cliente')}
-                  onClick={(e) => handleLink(e, '/apoio-ao-cliente')}
-                  className="text-white/80 transition-colors hover:text-[#93C5FD]"
-                >
-                  Apoio ao Cliente
-                </a>
-              </li>
-              <li>
-                <a
-                  href={hrefFor('/envios-e-entregas')}
-                  onClick={(e) => handleLink(e, '/envios-e-entregas')}
-                  className="text-white/80 transition-colors hover:text-[#93C5FD]"
-                >
-                  Envios e Entregas
-                </a>
-              </li>
-              <li>
-                <a
-                  href={hrefFor('/devolucoes-e-reembolsos')}
-                  onClick={(e) => handleLink(e, '/devolucoes-e-reembolsos')}
-                  className="text-white/80 transition-colors hover:text-[#93C5FD]"
-                >
-                  Devoluções e Reembolsos
-                </a>
-              </li>
-              <li>
-                <a
-                  href={hrefFor('/garantias')}
-                  onClick={(e) => handleLink(e, '/garantias')}
-                  className="text-white/80 transition-colors hover:text-[#93C5FD]"
-                >
-                  Garantias (DL n.º 84/2021)
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          {/* Columna 4: Legal & Portugal */}
-          <div>
-            <h2 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/55">
-              Informação Legal
-            </h2>
-            <ul className="mt-4 space-y-2.5 text-[13.5px]">
-              <li>
-                <a
-                  href={hrefFor('/termos-de-servico')}
-                  onClick={(e) => handleLink(e, '/termos-de-servico')}
-                  className="text-white/80 transition-colors hover:text-[#93C5FD]"
-                >
-                  Termos de Serviço
-                </a>
-              </li>
-              <li>
-                <a
-                  href={hrefFor('/condicoes-gerais-de-contratacao')}
-                  onClick={(e) => handleLink(e, '/condicoes-gerais-de-contratacao')}
-                  className="text-white/80 transition-colors hover:text-[#93C5FD]"
-                >
-                  Condições Gerais de Contratação
-                </a>
-              </li>
-              <li>
-                <a
-                  href={hrefFor('/politica-de-privacidade')}
-                  onClick={(e) => handleLink(e, '/politica-de-privacidade')}
-                  className="text-white/80 transition-colors hover:text-[#93C5FD]"
-                >
-                  Política de Privacidade
-                </a>
-              </li>
-              <li>
-                <a
-                  href={hrefFor('/politica-de-cookies')}
-                  onClick={(e) => handleLink(e, '/politica-de-cookies')}
-                  className="text-white/80 transition-colors hover:text-[#93C5FD]"
-                >
-                  Política de Cookies
-                </a>
-              </li>
-              <li>
-                <a
-                  href={hrefFor('/aviso-legal')}
-                  onClick={(e) => handleLink(e, '/aviso-legal')}
-                  className="text-white/80 transition-colors hover:text-[#93C5FD]"
-                >
-                  Aviso Legal
-                </a>
-              </li>
-              <li>
-                <a
-                  href={hrefFor('/livro-de-reclamacoes')}
-                  onClick={(e) => handleLink(e, '/livro-de-reclamacoes')}
-                  className="text-white/80 transition-colors hover:text-[#93C5FD]"
-                >
-                  Livro de Reclamações Eletrónico
-                </a>
-              </li>
+            <ul className="mt-4 grid grid-cols-1 gap-y-0.5 text-[13.5px] sm:grid-cols-2 lg:grid-cols-1">
+              {INFO_PAGES.map((page) => {
+                const label =
+                  page.slug === 'livro-de-reclamacoes'
+                    ? 'Livro de Reclamações'
+                    : page.slug === 'apoio-ao-cliente'
+                      ? 'Apoio ao Cliente'
+                      : page.title;
+                return (
+                  <li key={page.slug}>
+                    <a
+                      href={hrefFor(`/${page.slug}`)}
+                      onClick={(e) => handleLink(e, `/${page.slug}`)}
+                      className="inline-flex min-h-11 items-center text-[#3D524B] transition-colors hover:text-[#7B1E32]"
+                    >
+                      {label}
+                    </a>
+                  </li>
+                );
+              })}
             </ul>
           </div>
         </div>
 
-        <div className="flex flex-col justify-between gap-4 pt-8 text-[12px] text-white/55 sm:flex-row sm:items-center">
+        <div className="flex flex-col justify-between gap-3 pt-8 text-[12px] text-[#3D524B] sm:flex-row sm:items-center">
           <p>© {new Date().getFullYear()} Kalenza Portugal · Todos os direitos reservados.</p>
-          <p>Pagamento na entrega · MB WAY · Multibanco · Portugal Continental e Ilhas</p>
+          <p className="kz-data">
+            Pagamento na entrega · MB WAY · Multibanco · Portugal Continental e Ilhas
+          </p>
         </div>
       </div>
     </footer>

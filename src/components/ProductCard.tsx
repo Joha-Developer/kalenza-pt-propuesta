@@ -1,4 +1,3 @@
-import { Plus } from 'lucide-react';
 import type { Product } from '../data/products';
 import { getDiscountPercent } from '../data/products';
 import { useCart } from '../context/CartContext';
@@ -61,8 +60,8 @@ export function ProductCard({ product, eager = false, onQuickAdded }: ProductCar
   };
 
   return (
-    <article className="product-card-unit group">
-      <div className="product-card-media">
+    <article className="kz-card flex flex-col">
+      <div className="kz-card-media">
         <a
           href={hrefFor(`/${product.slug}`)}
           onClick={handleNavigate}
@@ -76,7 +75,7 @@ export function ProductCard({ product, eager = false, onQuickAdded }: ProductCar
             height={640}
             loading={eager ? 'eager' : 'lazy'}
             fetchPriority={eager ? 'high' : 'auto'}
-            className="product-card-img-primary"
+            className="kz-card-img-primary"
           />
           <img
             src={secondaryImage}
@@ -85,56 +84,59 @@ export function ProductCard({ product, eager = false, onQuickAdded }: ProductCar
             height={640}
             loading="lazy"
             aria-hidden="true"
-            className="product-card-img-secondary"
+            className="kz-card-img-secondary"
           />
         </a>
-
-        <button
-          type="button"
-          onClick={handleQuickAdd}
-          className="quick-add-cq"
-          aria-label={`Adicionar ${product.shortTitle} ao cesto`}
-        >
-          <Plus className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-          <span className="quick-add-cq-label">Cesto</span>
-        </button>
       </div>
 
-      <div className="pt-3.5">
-        <div className="flex items-baseline justify-between gap-2">
-          <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-[var(--ink-muted)]">
-            {product.categoryName}
-          </p>
-          {discount > 0 && (
-            <span className="text-[11px] font-semibold tabular-nums text-[#1A3F7A]">
-              −{discount}%
+      <div className="flex flex-1 flex-col justify-between pt-3.5">
+        <div>
+          <div className="flex items-baseline justify-between gap-2">
+            <span className="text-[11.5px] font-medium text-[#3D524B]">
+              {product.categoryName}
             </span>
-          )}
+            {discount > 0 && (
+              <span className="kz-data text-[11.5px] font-medium text-[#7B1E32]">
+                −{discount}%
+              </span>
+            )}
+          </div>
+
+          <h3 className="mt-1 text-[15.5px] font-medium leading-snug text-[#11241E] sm:text-[16.5px]">
+            <a
+              href={hrefFor(`/${product.slug}`)}
+              onClick={handleNavigate}
+              className="transition-colors hover:text-[#7B1E32]"
+            >
+              {product.shortTitle}
+            </a>
+          </h3>
+
+          <p className="mt-1 hidden text-[13px] leading-relaxed text-[#3D524B] sm:line-clamp-2 sm:block">
+            {product.subtitle}
+          </p>
         </div>
 
-        <h3 className="mt-1 text-[15px] font-medium leading-snug text-[var(--ink-primary)] sm:text-[16px]">
-          <a
-            href={hrefFor(`/${product.slug}`)}
-            onClick={handleNavigate}
-            className="transition-colors hover:text-[#1A3F7A]"
-          >
-            {product.shortTitle}
-          </a>
-        </h3>
-
-        <p className="mt-1 hidden line-clamp-2 text-[13px] leading-relaxed text-[var(--ink-muted)] sm:block">
-          {product.subtitle}
-        </p>
-
-        <div className="mt-2 flex items-baseline gap-2 tabular-nums">
-          <span className="text-[15px] font-semibold text-[var(--ink-primary)]">
-            {formatEUR(activePrice)}
-          </span>
-          {activeRegular > activePrice && (
-            <span className="text-[12.5px] text-[var(--ink-muted)] line-through">
-              {formatEUR(activeRegular)}
+        <div className="kz-card-buy mt-3.5 border-t border-[var(--kz-hairline)] pt-3">
+          <div className="kz-data flex flex-wrap items-baseline gap-2">
+            <span className="text-[15px] font-medium text-[#11241E]">
+              {formatEUR(activePrice)}
             </span>
-          )}
+            {activeRegular > activePrice && (
+              <span className="text-[12px] text-[#3D524B] line-through">
+                {formatEUR(activeRegular)}
+              </span>
+            )}
+          </div>
+
+          <button
+            type="button"
+            onClick={handleQuickAdd}
+            className="kz-card-add kz-btn inline-flex min-h-11 cursor-pointer items-center justify-center border border-[#11241E] bg-[#FAF9F5] px-3.5 text-[11.5px] font-medium uppercase tracking-[0.08em] text-[#11241E] transition-colors hover:border-[#7B1E32] hover:bg-[#7B1E32] hover:text-[#FAF9F5]"
+            aria-label={`Adicionar ${product.shortTitle} ao cesto`}
+          >
+            <span>Adicionar</span>
+          </button>
         </div>
       </div>
     </article>
