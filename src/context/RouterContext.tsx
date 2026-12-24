@@ -138,45 +138,42 @@ export function RouterProvider({ children }: { children: ReactNode }) {
     }
   }, [route]);
 
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    const handlePopState = () => {
-      const next = stripBase(window.location.pathname);
-      setCurrentPath(next);
-      if (window.location.hash) {
-        const target = document.getElementById(window.location.hash.slice(1));
-        if (target) {
-          window.requestAnimationFrame(() => scrollTo(target, { offset: -76 }));
-          return;
-        }
-      }
-      window.scrollTo({ top: 0, behavior: 'auto' });
-    };
-
-    window.addEventListener('popstate', handlePopState);
-    return () => window.removeEventListener('popstate', handlePopState);
+  const scrollToHash = useCallback((hash: string, immediate = false) => {
+    const target = document.getElementById(hash);
+    if (target) {
+      const margin = Number.parseFloat(window.getComputedStyle(target).scrollMarginTop);
+      scrollTo(target, { offset: Number.isFinite(margin) ? -margin : 0, immediate });
+    }
   }, [scrollTo]);
 
   const scrollToHashOrTop = useCallback(
     (hash?: string) => {
-      if (typeof window === 'undefined') return;
       if (hash) {
-        window.requestAnimationFrame(() => {
-          const el = document.getElementById(hash);
-          if (el) {
-            scrollTo(el, { offset: -76 });
-          }
-        });
-        return;
-      }
-
-      if (typeof window !== 'undefined') {
+        window.requestAnimationFrame(() => scrollToHash(hash));
+      } else {
         scrollTo(0, { immediate: true });
-        window.scrollTo({ top: 0, behavior: 'auto' });
       }
     },
-    [scrollTo]
+    [scrollTo, scrollToHash]
   );
+
+  useEffect(() => {
+    const initialHash = window.location.hash.slice(1);
+    const initialFrame = initialHash
+      ? window.requestAnimationFrame(() => scrollToHash(initialHash, true))
+      : null;
+
+    const handlePopState = () => {
+      setCurrentPath(stripBase(window.location.pathname));
+      scrollToHashOrTop(window.location.hash.slice(1));
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    return () => {
+      if (initialFrame !== null) window.cancelAnimationFrame(initialFrame);
+      window.removeEventListener('popstate', handlePopState);
+    };
+  }, [scrollToHashOrTop, scrollToHash]);
 
   const navigate = useCallback(
     (to: string, options?: { replace?: boolean }) => {

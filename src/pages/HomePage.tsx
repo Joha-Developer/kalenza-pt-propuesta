@@ -164,14 +164,14 @@ export function HomePage({ onOpenCart }: HomePageProps) {
       {/* 2. Navegação Visual das 10 Categorias (#categorias, #F3F1EA) */}
       <section id="categorias" className="border-t border-[var(--kz-hairline)] bg-[#F3F1EA] py-14 lg:py-20">
         <div className="mx-auto max-w-[1380px] px-4 sm:px-8 lg:px-10">
-          <div className="mb-8 flex flex-wrap items-baseline justify-between gap-4 border-b border-[var(--kz-hairline)] pb-5">
+          <Reveal className="mb-8 flex flex-wrap items-baseline justify-between gap-4 border-b border-[var(--kz-hairline)] pb-5">
             <h2 className="kz-display text-[clamp(1.9rem,3.4vw,2.85rem)] font-normal leading-tight tracking-[-0.025em] text-[#11241E]">
               Explorar por divisão
             </h2>
             <span className="kz-data text-[12px] text-[#3D524B]">
               10 divisões · Portugal
             </span>
-          </div>
+          </Reveal>
 
           {/* Desktop (>=1024px): Grelha Arquitectónica 5x2 unida por filetes 1px contínuos */}
           <div className="hidden gap-px border border-[var(--kz-hairline)] bg-[var(--kz-hairline)] lg:grid lg:grid-cols-5">
@@ -256,14 +256,14 @@ export function HomePage({ onOpenCart }: HomePageProps) {
       {/* 3. Escaparate de Coleção Assimétrico (#catalogo, #F3F1EA) */}
       <section id="catalogo" className="border-t border-[var(--kz-hairline)] bg-[#F3F1EA] py-14 lg:py-24">
         <div className="mx-auto max-w-[1380px] px-4 sm:px-8 lg:px-10">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <Reveal className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <h2 className="kz-display text-[clamp(1.9rem,3.4vw,2.85rem)] font-normal leading-tight tracking-[-0.025em] text-[#11241E]">
               Coleção completa
             </h2>
             <p className="max-w-sm text-[13.5px] text-[#3D524B]">
               IVA incluído, packs transparentes e envio direto para Portugal Continental e Ilhas.
             </p>
-          </div>
+          </Reveal>
 
           {/* Barra Horizontal de Filtros */}
           <div
@@ -476,36 +476,36 @@ export function HomePage({ onOpenCart }: HomePageProps) {
               Compra direta sem fricção. Pague apenas{' '}
               <em className="italic text-[#DFAD52]">quando recebe em mãos.</em>
             </h2>
-
-            <div className="mt-14 grid grid-cols-1 gap-8 border-t border-[var(--kz-dark-hairline)] pt-10 md:grid-cols-3 md:gap-0">
-              <div className="md:pr-10">
-                <h3 className="kz-display text-[1.45rem] font-normal text-[#F3F1EA]">
-                  Pagamento na entrega · MB WAY · Multibanco
-                </h3>
-                <p className="kz-body mt-3 text-[14.5px] leading-relaxed">
-                  Encomende hoje e pague diretamente ao estafeta no momento da entrega em sua casa, ou conclua por MB WAY e Multibanco sem comissões ocultas.
-                </p>
-              </div>
-
-              <div className="border-t border-[var(--kz-dark-hairline)] pt-8 md:border-t-0 md:border-l md:px-10 md:pt-0">
-                <h3 className="kz-display text-[1.45rem] font-normal text-[#F3F1EA]">
-                  Envio gratuito 48–72 h
-                </h3>
-                <p className="kz-body mt-3 text-[14.5px] leading-relaxed">
-                  Expedição direta para Portugal Continental entre 48 e 72 horas úteis sem custos adicionais, ou Envio Expresso em 24–48 horas por 1,99 €.
-                </p>
-              </div>
-
-              <div className="border-t border-[var(--kz-dark-hairline)] pt-8 md:border-t-0 md:border-l md:pl-10 md:pt-0">
-                <h3 className="kz-display text-[1.45rem] font-normal text-[#F3F1EA]">
-                  Garantia de 3 anos & Apoio direto
-                </h3>
-                <p className="kz-body mt-3 text-[14.5px] leading-relaxed">
-                  Direito de livre resolução durante 14 dias e garantia legal de conformidade de 3 anos ao abrigo do Decreto-Lei n.º 84/2021.
-                </p>
-              </div>
-            </div>
           </Reveal>
+
+          <div className="mt-14 grid grid-cols-1 gap-8 border-t border-[var(--kz-dark-hairline)] pt-10 md:grid-cols-3 md:gap-0">
+            <div className="md:pr-10">
+              <h3 className="kz-display text-[1.45rem] font-normal text-[#F3F1EA]">
+                Pagamento na entrega · MB WAY · Multibanco
+              </h3>
+              <p className="kz-body mt-3 text-[14.5px] leading-relaxed">
+                Encomende hoje e pague diretamente ao estafeta no momento da entrega em sua casa, ou conclua por MB WAY e Multibanco sem comissões ocultas.
+              </p>
+            </div>
+
+            <div className="border-t border-[var(--kz-dark-hairline)] pt-8 md:border-t-0 md:border-l md:px-10 md:pt-0">
+              <h3 className="kz-display text-[1.45rem] font-normal text-[#F3F1EA]">
+                Envio gratuito 48–72 h
+              </h3>
+              <p className="kz-body mt-3 text-[14.5px] leading-relaxed">
+                Expedição direta para Portugal Continental entre 48 e 72 horas úteis sem custos adicionais, ou Envio Expresso em 24–48 horas por 1,99 €.
+              </p>
+            </div>
+
+            <div className="border-t border-[var(--kz-dark-hairline)] pt-8 md:border-t-0 md:border-l md:pl-10 md:pt-0">
+              <h3 className="kz-display text-[1.45rem] font-normal text-[#F3F1EA]">
+                Garantia de 3 anos & Apoio direto
+              </h3>
+              <p className="kz-body mt-3 text-[14.5px] leading-relaxed">
+                Direito de livre resolução durante 14 dias e garantia legal de conformidade de 3 anos ao abrigo do Decreto-Lei n.º 84/2021.
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 

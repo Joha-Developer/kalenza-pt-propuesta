@@ -107,7 +107,7 @@ function ProductPageContent({
     if (container) {
       container.scrollTo({
         left: clamped * container.clientWidth,
-        behavior: 'smooth',
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
       });
     }
   };
@@ -317,7 +317,7 @@ function ProductPageContent({
                       className="flex h-11 w-8 cursor-pointer items-center justify-center"
                     >
                       <span
-                        className={`block h-2 transition-all ${
+                        className={`block h-2 motion-safe:transition-[width,background-color] ${
                           selected ? 'w-5 bg-[#7B1E32]' : 'w-2 bg-[#11241E]/25'
                         }`}
                       />

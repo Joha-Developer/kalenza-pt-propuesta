@@ -19,94 +19,67 @@ const LenisContext = createContext<LenisContextValue>({
 
 export function LenisProvider({ children }: { children: ReactNode }) {
   const [lenisInstance, setLenisInstance] = useState<Lenis | null>(null);
-  const rafIdRef = useRef<number | null>(null);
+  const lenisRef = useRef<Lenis | null>(null);
 
   useEffect(() => {
-    if (typeof window === 'undefined') return;
-
     const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (motionQuery.matches) {
-      setLenisInstance(null);
-      return;
-    }
 
-    const lenis = new Lenis({
-      duration: 1.15,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
-      wheelMultiplier: 1,
-      touchMultiplier: 1.8,
-      prevent: (node) => Boolean(node.closest('dialog')),
-    });
-
-    setLenisInstance(lenis);
-
-    const raf = (time: number) => {
-      lenis.raf(time);
-      rafIdRef.current = window.requestAnimationFrame(raf);
-    };
-
-    rafIdRef.current = window.requestAnimationFrame(raf);
-
-    const handleMotionChange = (event: MediaQueryListEvent) => {
-      if (event.matches) {
-        if (rafIdRef.current !== null) {
-          window.cancelAnimationFrame(rafIdRef.current);
-          rafIdRef.current = null;
-        }
-        lenis.destroy();
-        setLenisInstance(null);
+    const syncMotion = () => {
+      if (motionQuery.matches) {
+        lenisRef.current?.destroy();
+        lenisRef.current = null;
+      } else if (!lenisRef.current) {
+        lenisRef.current = new Lenis({
+          autoRaf: true,
+          duration: 1.15,
+          easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+          smoothWheel: true,
+          syncTouch: false,
+          prevent: (node) => Boolean(node.closest('dialog')),
+        });
       }
+
+      setLenisInstance(lenisRef.current);
     };
 
-    motionQuery.addEventListener('change', handleMotionChange);
+    motionQuery.addEventListener('change', syncMotion);
+    syncMotion();
 
     return () => {
-      motionQuery.removeEventListener('change', handleMotionChange);
-      if (rafIdRef.current !== null) {
-        window.cancelAnimationFrame(rafIdRef.current);
-        rafIdRef.current = null;
-      }
-      lenis.destroy();
-      setLenisInstance(null);
+      motionQuery.removeEventListener('change', syncMotion);
+      lenisRef.current?.destroy();
+      lenisRef.current = null;
     };
   }, []);
 
   const scrollTo = useCallback(
     (target: string | number | HTMLElement, options?: ScrollToOptions) => {
-      if (lenisInstance) {
-        lenisInstance.scrollTo(target, options);
-        return;
-      }
+      const offset = options?.offset ?? 0;
+      const element = typeof target === 'string' ? document.querySelector(target) : target;
+      if (element === null) return;
 
-      if (typeof window === 'undefined') return;
-      if (typeof target === 'number') {
-        window.scrollTo({ top: target, behavior: 'auto' });
-      } else if (typeof target === 'string') {
-        const el = document.querySelector(target);
-        el?.scrollIntoView({ behavior: 'auto' });
+      const top = typeof element === 'number'
+        ? element
+        : window.scrollY + element.getBoundingClientRect().top;
+
+      if (lenisRef.current) {
+        lenisRef.current.scrollTo(top, options);
       } else {
-        target.scrollIntoView({ behavior: 'auto' });
+        window.scrollTo({ top: top + offset, behavior: 'instant' });
       }
     },
-    [lenisInstance]
+    []
   );
 
   const stop = useCallback(() => {
-    lenisInstance?.stop();
-  }, [lenisInstance]);
-
+    lenisRef.current?.stop();
+  }, []);
   const start = useCallback(() => {
-    lenisInstance?.start();
-  }, [lenisInstance]);
+    lenisRef.current?.start();
+  }, []);
 
   const value = useMemo(
-    () => ({
-      lenis: lenisInstance,
-      scrollTo,
-      stop,
-      start,
-    }),
+    () => ({ lenis: lenisInstance, scrollTo, stop, start }),
     [lenisInstance, scrollTo, stop, start]
   );
 
