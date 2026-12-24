@@ -85,11 +85,12 @@ export function CategoryPage({ slug, onOpenCart }: CategoryPageProps) {
           </div>
 
           <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6 lg:grid-cols-4">
-            {categoryProducts.map((product) => (
+            {categoryProducts.map((product, index) => (
               <ProductCard
                 key={product.slug}
                 product={product}
                 eager
+                staggerIndex={index}
                 onQuickAdded={onOpenCart}
               />
             ))}
@@ -106,10 +107,11 @@ export function CategoryPage({ slug, onOpenCart }: CategoryPageProps) {
           </div>
 
           <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6 lg:grid-cols-4">
-            {complementary.map((product) => (
+            {complementary.map((product, index) => (
               <ProductCard
                 key={product.slug}
                 product={product}
+                staggerIndex={index}
                 onQuickAdded={onOpenCart}
               />
             ))}

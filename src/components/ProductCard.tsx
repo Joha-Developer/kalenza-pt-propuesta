@@ -3,14 +3,16 @@ import { getDiscountPercent } from '../data/products';
 import { useCart } from '../context/CartContext';
 import { useRouter } from '../context/RouterContext';
 import { assetUrl, formatEUR } from '../utils/format';
+import { Reveal } from './Reveal';
 
 interface ProductCardProps {
   product: Product;
   eager?: boolean;
   onQuickAdded?: () => void;
+  staggerIndex?: number;
 }
 
-export function ProductCard({ product, eager = false, onQuickAdded }: ProductCardProps) {
+export function ProductCard({ product, eager = false, onQuickAdded, staggerIndex }: ProductCardProps) {
   const { addItem } = useCart();
   const { navigate, hrefFor } = useRouter();
 
@@ -60,7 +62,7 @@ export function ProductCard({ product, eager = false, onQuickAdded }: ProductCar
   };
 
   return (
-    <article className="kz-card flex flex-col">
+    <Reveal as="article" className="kz-card flex flex-col" staggerIndex={staggerIndex}>
       <div className="kz-card-media">
         <a
           href={hrefFor(`/${product.slug}`)}
@@ -139,6 +141,6 @@ export function ProductCard({ product, eager = false, onQuickAdded }: ProductCar
           </button>
         </div>
       </div>
-    </article>
+    </Reveal>
   );
 }

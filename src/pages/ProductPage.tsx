@@ -9,6 +9,7 @@ import {
 import { useCart } from '../context/CartContext';
 import { useRouter } from '../context/RouterContext';
 import { ProductCard } from '../components/ProductCard';
+import { Reveal } from '../components/Reveal';
 import type { DirectCheckoutItem } from '../components/CodOrderModal';
 import { assetUrl, formatEUR, getPortugalShippingTimeline } from '../utils/format';
 
@@ -605,7 +606,7 @@ function ProductPageContent({
             </div>
 
             <div className="lg:col-span-7">
-              <div className="mx-auto aspect-square w-full max-w-[520px] overflow-hidden border border-[var(--kz-hairline)] bg-[#FAF9F5]">
+              <Reveal className="mx-auto aspect-square w-full max-w-[520px] overflow-hidden border border-[var(--kz-hairline)] bg-[#FAF9F5]">
                 <img
                   src={assetUrl(
                     product.images[product.editorialMoments[0].imageIndex] ?? product.images[0]
@@ -616,7 +617,7 @@ function ProductPageContent({
                   loading="lazy"
                   className="h-full w-full object-cover"
                 />
-              </div>
+              </Reveal>
             </div>
           </div>
 
@@ -627,7 +628,7 @@ function ProductPageContent({
                 key={moment.title}
                 className={`flex flex-col gap-6 ${idx === 1 ? 'lg:flex-col-reverse' : ''}`}
               >
-                <div className="mx-auto aspect-square w-full max-w-[520px] overflow-hidden border border-[var(--kz-hairline)] bg-[#FAF9F5]">
+                <Reveal className="mx-auto aspect-square w-full max-w-[520px] overflow-hidden border border-[var(--kz-hairline)] bg-[#FAF9F5]" staggerIndex={idx}>
                   <img
                     src={assetUrl(product.images[moment.imageIndex] ?? product.images[0])}
                     alt={moment.title}
@@ -636,7 +637,7 @@ function ProductPageContent({
                     loading="lazy"
                     className="h-full w-full object-cover"
                   />
-                </div>
+                </Reveal>
                 <div className="mx-auto w-full max-w-[520px]">
                   <h3 className="kz-display text-2xl font-normal text-[#11241E]">
                     {moment.title}
@@ -715,8 +716,8 @@ function ProductPageContent({
           </div>
 
           <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6 lg:grid-cols-4">
-            {relatedProducts.map((item) => (
-              <ProductCard key={item.slug} product={item} onQuickAdded={onOpenCart} />
+            {relatedProducts.map((item, index) => (
+              <ProductCard key={item.slug} product={item} staggerIndex={index} onQuickAdded={onOpenCart} />
             ))}
           </div>
         </div>

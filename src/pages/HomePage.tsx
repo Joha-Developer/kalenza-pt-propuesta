@@ -316,14 +316,16 @@ export function HomePage({ onOpenCart }: HomePageProps) {
                   onClick={(e) => handleLink(e, `/${protagonistProduct.slug}`)}
                   className="mx-auto block aspect-square w-full max-w-[500px] overflow-hidden border border-[var(--kz-hairline)] bg-[#F3F1EA]"
                 >
-                  <img
-                    src={assetUrl(protagonistProduct.images[0])}
-                    alt={protagonistProduct.title}
-                    width={640}
-                    height={640}
-                    loading="eager"
-                    className="h-full w-full object-cover"
-                  />
+                  <Reveal className="h-full">
+                    <img
+                      src={assetUrl(protagonistProduct.images[0])}
+                      alt={protagonistProduct.title}
+                      width={640}
+                      height={640}
+                      loading="eager"
+                      className="h-full w-full object-cover"
+                    />
+                  </Reveal>
                 </a>
 
                 <div className="mt-6 border-t border-[var(--kz-hairline)] pt-5">
@@ -388,7 +390,7 @@ export function HomePage({ onOpenCart }: HomePageProps) {
 
               {/* Direita (5 cols): 3 peças complementares empilhadas com filete 1px */}
               <div className="flex flex-col divide-y divide-[var(--kz-hairline)] border border-[var(--kz-hairline)] bg-[#FAF9F5] lg:col-span-5">
-                {complementaryProducts.map((item) => {
+                {complementaryProducts.map((item, index) => {
                   const pack = item.packs?.[0];
                   const price = pack ? pack.price : item.price;
                   const regular = pack ? pack.regularPrice : item.regularPrice;
@@ -405,14 +407,16 @@ export function HomePage({ onOpenCart }: HomePageProps) {
                           onClick={(e) => handleLink(e, `/${item.slug}`)}
                           className="h-24 w-24 shrink-0 overflow-hidden border border-[var(--kz-hairline)] bg-[#F3F1EA]"
                         >
-                          <img
-                            src={assetUrl(item.images[0])}
-                            alt={item.shortTitle}
-                            width={96}
-                            height={96}
-                            loading="eager"
-                            className="h-full w-full object-cover"
-                          />
+                          <Reveal className="h-full" staggerIndex={index}>
+                            <img
+                              src={assetUrl(item.images[0])}
+                              alt={item.shortTitle}
+                              width={96}
+                              height={96}
+                              loading="eager"
+                              className="h-full w-full object-cover"
+                            />
+                          </Reveal>
                         </a>
 
                         <div className="min-w-0">
@@ -461,6 +465,7 @@ export function HomePage({ onOpenCart }: HomePageProps) {
                 key={product.slug}
                 product={product}
                 eager={index < 4}
+                staggerIndex={index}
                 onQuickAdded={onOpenCart}
               />
             ))}

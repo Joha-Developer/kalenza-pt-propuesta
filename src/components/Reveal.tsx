@@ -1,19 +1,35 @@
 import { useEffect, useRef, useState } from 'react';
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 
-export function Reveal({ children, className = '' }: { children: ReactNode; className?: string }) {
-  const ref = useRef<HTMLDivElement>(null);
+interface RevealProps {
+  children: ReactNode;
+  className?: string;
+  as?: 'div' | 'article';
+  staggerIndex?: number;
+}
+
+export function Reveal({
+  children,
+  className = '',
+  as: Element = 'div',
+  staggerIndex = 0,
+}: RevealProps) {
+  const ref = useRef<HTMLElement>(null);
   const [animate, setAnimate] = useState(false);
+  const delay = (staggerIndex % 4) * 24;
 
   useEffect(() => {
     const node = ref.current;
     if (!node || typeof IntersectionObserver !== 'function') return;
 
+    const bounds = node.getBoundingClientRect();
+    if (bounds.width && bounds.height && bounds.top < window.innerHeight && bounds.bottom > 0) return;
+
     const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     const observer = new IntersectionObserver(([entry]) => {
       if (!entry?.isIntersecting) return;
 
-      setAnimate(!motionQuery.matches);
+      setAnimate(!motionQuery.matches && !node.matches(':focus-within'));
       observer.disconnect();
     });
 
@@ -31,8 +47,17 @@ export function Reveal({ children, className = '' }: { children: ReactNode; clas
   }, []);
 
   return (
-    <div ref={ref} className={className} data-reveal={animate ? 'active' : undefined}>
+    <Element
+      ref={(node) => { ref.current = node; }}
+      className={className}
+      data-reveal={animate ? 'active' : undefined}
+      onAnimationEnd={(event) => {
+        if (event.target === event.currentTarget) setAnimate(false);
+      }}
+      onFocus={() => setAnimate(false)}
+      style={delay ? ({ '--kz-reveal-delay': `${delay}ms` } as CSSProperties) : undefined}
+    >
       {children}
-    </div>
+    </Element>
   );
 }
