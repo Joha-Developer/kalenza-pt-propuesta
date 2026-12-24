@@ -25,7 +25,6 @@ export function HomePage({ onOpenCart }: HomePageProps) {
   const { addItem } = useCart();
   const [selectedCategory, setSelectedCategory] = useState<string>('todas');
 
-  const heroProduct = getProductBySlug('byemold') ?? PRODUCTS[0];
   const protagonistProduct = getProductBySlug('amparo') ?? PRODUCTS[1] ?? PRODUCTS[0];
   const complementaryProducts = useMemo(
     () =>
@@ -98,65 +97,34 @@ export function HomePage({ onOpenCart }: HomePageProps) {
             <span className="kz-data text-[#11241E]">17 Peças Curadas</span>
           </div>
 
-          {/* Fotografia panorâmica + Bloco Flutuante Arquitectónico sólido #FAF9F5 */}
-          <div className="relative mt-5">
-            <div className="overflow-hidden border border-[var(--kz-hairline)] bg-[#EAE6DA]">
-              <img
-                src={assetUrl('/images/hero-editorial-16x9.jpg')}
-                alt="Seleção editorial Kalenza — Objetos de rigor dispostos em ambiente arquitetónico em Portugal"
-                width={1600}
-                height={900}
-                loading="eager"
-                fetchPriority="high"
-                className="aspect-[4/3] w-full object-cover sm:aspect-[16/9]"
-              />
-            </div>
+          <div className="mt-5 overflow-hidden border border-[var(--kz-hairline)] bg-[#EAE6DA]">
+            <img
+              src={assetUrl('/images/hero-editorial-16x9.jpg')}
+              alt="Seleção editorial Kalenza — Objetos de rigor dispostos em ambiente arquitetónico em Portugal"
+              width={1600}
+              height={900}
+              loading="eager"
+              fetchPriority="high"
+              className="aspect-[4/3] w-full object-cover sm:aspect-[16/9]"
+            />
+          </div>
 
-            <div className="relative z-10 mx-4 -mt-6 border border-[var(--kz-hairline-strong)] bg-[#FAF9F5] p-5 shadow-[var(--kz-shadow-float)] lg:absolute lg:right-6 lg:bottom-6 lg:mx-0 lg:mt-0 lg:w-full lg:max-w-sm">
-              <a
-                href={hrefFor(`/${heroProduct.slug}`)}
-                onClick={(e) => handleLink(e, `/${heroProduct.slug}`)}
-                className="group flex items-center gap-4 border-b border-[var(--kz-hairline)] pb-4"
-              >
-                <img
-                  src={assetUrl(heroProduct.images[0])}
-                  alt={heroProduct.shortTitle}
-                  width={64}
-                  height={64}
-                  className="h-16 w-16 shrink-0 border border-[var(--kz-hairline)] bg-[#F3F1EA] object-cover"
-                />
-                <div className="min-w-0 flex-1">
-                  <p className="truncate text-[14.5px] font-medium text-[#11241E] group-hover:text-[#7B1E32]">
-                    {heroProduct.shortTitle}
-                  </p>
-                  <p className="kz-data mt-1 text-[13.5px] font-medium text-[#7B1E32]">
-                    {formatEUR(heroProduct.packs?.[0]?.price ?? heroProduct.price)}
-                  </p>
-                </div>
-                <ArrowRight
-                  className="h-4 w-4 shrink-0 text-[#3D524B] transition-transform group-hover:translate-x-0.5 group-hover:text-[#7B1E32]"
-                  aria-hidden="true"
-                />
-              </a>
+          <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
+            <a
+              href={hrefFor('/#catalogo')}
+              onClick={(e) => handleLink(e, '/#catalogo')}
+              className="kz-btn inline-flex min-h-11 items-center justify-center bg-[#7B1E32] px-5 text-[12px] font-medium uppercase tracking-[0.08em] text-[#FAF9F5] transition-colors hover:bg-[#5E1525]"
+            >
+              Explorar coleção
+            </a>
 
-              <div className="mt-4 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
-                <a
-                  href={hrefFor('/#catalogo')}
-                  onClick={(e) => handleLink(e, '/#catalogo')}
-                  className="kz-btn inline-flex min-h-11 items-center justify-center bg-[#7B1E32] px-5 text-[12px] font-medium uppercase tracking-[0.08em] text-[#FAF9F5] transition-colors hover:bg-[#5E1525]"
-                >
-                  <span>Explorar coleção</span>
-                </a>
-
-                <a
-                  href={hrefFor('/envios-e-entregas')}
-                  onClick={(e) => handleLink(e, '/envios-e-entregas')}
-                  className="inline-flex min-h-11 items-center text-[12px] font-medium text-[#11241E] underline underline-offset-4 hover:text-[#7B1E32]"
-                >
-                  Pagamento na entrega · MB WAY
-                </a>
-              </div>
-            </div>
+            <a
+              href={hrefFor('/envios-e-entregas')}
+              onClick={(e) => handleLink(e, '/envios-e-entregas')}
+              className="inline-flex min-h-11 items-center text-[12px] font-medium text-[#11241E] underline underline-offset-4 hover:text-[#7B1E32]"
+            >
+              Pagamento na entrega · MB WAY
+            </a>
           </div>
         </div>
       </section>

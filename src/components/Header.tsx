@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowRight, ChevronDown, Search, ShoppingBag, X } from 'lucide-react';
+import { ArrowRight, ChevronDown, Menu, Search, ShoppingBag, X } from 'lucide-react';
 import { CATEGORIES, PRODUCTS, getProductsByCategory } from '../data/products';
 import { useCart } from '../context/CartContext';
 import { useRouter } from '../context/RouterContext';
@@ -18,6 +18,10 @@ export function Header({ onOpenCart }: HeaderProps) {
   const [hoveredCategorySlug, setHoveredCategorySlug] = useState<string>(CATEGORIES[0].slug);
 
   const headerRef = useRef<HTMLElement | null>(null);
+  const mobileMenuRef = useRef<HTMLButtonElement | null>(null);
+  const desktopMenuRef = useRef<HTMLButtonElement | null>(null);
+  const mobileNavStartRef = useRef<HTMLAnchorElement | null>(null);
+  const searchButtonRef = useRef<HTMLButtonElement | null>(null);
   const searchInputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
@@ -35,10 +39,25 @@ export function Header({ onOpenCart }: HeaderProps) {
   }, [searchOpen]);
 
   useEffect(() => {
+    if (collectionOpen && mobileMenuRef.current?.offsetParent) {
+      mobileNavStartRef.current?.focus();
+    }
+  }, [collectionOpen]);
+
+  useEffect(() => {
+    if (!collectionOpen && !searchOpen) return;
+
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        setCollectionOpen(false);
+      if (event.key !== 'Escape') return;
+
+      if (searchOpen) {
         setSearchOpen(false);
+        setQuery('');
+        searchButtonRef.current?.focus();
+      } else {
+        setCollectionOpen(false);
+        const trigger = mobileMenuRef.current?.offsetParent ? mobileMenuRef : desktopMenuRef;
+        trigger.current?.focus();
       }
     };
 
@@ -46,6 +65,7 @@ export function Header({ onOpenCart }: HeaderProps) {
       if (headerRef.current && !headerRef.current.contains(event.target as Node)) {
         setCollectionOpen(false);
         setSearchOpen(false);
+        setQuery('');
       }
     };
 
@@ -56,7 +76,7 @@ export function Header({ onOpenCart }: HeaderProps) {
       window.removeEventListener('keydown', handleKeyDown);
       document.removeEventListener('pointerdown', handlePointerDown);
     };
-  }, []);
+  }, [collectionOpen, searchOpen]);
 
   const previewCategory = useMemo(
     () => CATEGORIES.find((c) => c.slug === hoveredCategorySlug) ?? CATEGORIES[0],
@@ -98,6 +118,7 @@ export function Header({ onOpenCart }: HeaderProps) {
 
   const toggleCollection = () => {
     setSearchOpen(false);
+    setQuery('');
     setCollectionOpen((prev) => !prev);
   };
 
@@ -114,10 +135,22 @@ export function Header({ onOpenCart }: HeaderProps) {
       ref={headerRef}
       className="sticky top-0 z-40 border-b border-[var(--kz-hairline)] bg-[#F3F1EA]"
     >
-      <div className="mx-auto grid h-14 max-w-[1380px] grid-cols-[1fr_auto_1fr] items-center px-4 sm:px-8 lg:h-16 lg:px-10">
-        {/* Esquerda: Coleção + Novidades */}
-        <div className="flex items-center gap-2 sm:gap-6">
+      <div className="mx-auto grid h-14 max-w-[1380px] grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center px-4 sm:px-8 lg:h-16 lg:px-10">
+        <button
+          ref={mobileMenuRef}
+          type="button"
+          onClick={toggleCollection}
+          aria-label={collectionOpen ? 'Fechar menu' : 'Abrir menu'}
+          aria-expanded={collectionOpen}
+          aria-controls="header-collection-panel"
+          className="inline-flex h-11 w-11 cursor-pointer items-center justify-center justify-self-start text-[#11241E] hover:text-[#7B1E32] lg:hidden"
+        >
+          {collectionOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
+        </button>
+
+        <nav aria-label="Navegação principal" className="hidden items-center gap-6 lg:flex">
           <button
+            ref={desktopMenuRef}
             type="button"
             onClick={toggleCollection}
             aria-expanded={collectionOpen}
@@ -141,7 +174,7 @@ export function Header({ onOpenCart }: HeaderProps) {
           >
             Novidades
           </a>
-        </div>
+        </nav>
 
         {/* Centro: Wordmark KALENZA */}
         <a
@@ -156,8 +189,9 @@ export function Header({ onOpenCart }: HeaderProps) {
         </a>
 
         {/* Direita: Pesquisar + Cesto */}
-        <div className="flex items-center justify-end gap-1.5 sm:gap-4">
+        <div className="flex items-center justify-end lg:gap-4">
           <button
+            ref={searchButtonRef}
             type="button"
             onClick={toggleSearch}
             aria-expanded={searchOpen}
@@ -172,7 +206,7 @@ export function Header({ onOpenCart }: HeaderProps) {
             ) : (
               <Search className="h-4 w-4 stroke-[1.75]" aria-hidden="true" />
             )}
-            <span className="hidden sm:inline">Pesquisar</span>
+            <span className="hidden lg:inline">Pesquisar</span>
           </button>
 
           <button
@@ -182,19 +216,20 @@ export function Header({ onOpenCart }: HeaderProps) {
               setSearchOpen(false);
               onOpenCart();
             }}
-            className="inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center gap-2 px-2 text-[13px] font-medium text-[#11241E] transition-colors hover:text-[#7B1E32]"
+            className="relative inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center gap-2 px-2 text-[13px] font-medium text-[#11241E] transition-colors hover:text-[#7B1E32]"
             aria-label={`Abrir cesto (${totalItems} artigos)`}
           >
             <ShoppingBag className="h-4 w-4 stroke-[1.75]" aria-hidden="true" />
-            <span className="hidden sm:inline">Cesto</span>
+            <span className="hidden lg:inline">Cesto</span>
             <span
-              className={`kz-data inline-flex min-w-[22px] items-center justify-center border px-1.5 py-0.5 text-[11px] font-medium transition-colors ${
+              aria-hidden="true"
+              className={`kz-data absolute top-0.5 right-0 inline-flex min-w-4 items-center justify-center border px-0.5 text-[9px] leading-4 font-medium transition-colors lg:static lg:min-w-[22px] lg:px-1.5 lg:py-0.5 lg:text-[11px] ${
                 totalItems > 0
                   ? 'border-[#7B1E32] bg-[#7B1E32] text-[#FAF9F5]'
                   : 'border-[var(--kz-hairline-strong)] bg-[#FAF9F5] text-[#11241E]'
               }`}
             >
-              {totalItems}
+              {totalItems > 99 ? '99+' : totalItems}
             </span>
           </button>
         </div>
@@ -202,75 +237,22 @@ export function Header({ onOpenCart }: HeaderProps) {
 
       {/* Painel Full-Bleed Coleção (#EAE6DA) */}
       {collectionOpen && (
-        <div
+        <nav
           id="header-collection-panel"
-          className="absolute top-full right-0 left-0 z-40 max-h-[calc(100dvh-3.5rem)] overflow-y-auto border-t border-[var(--kz-hairline)] border-b border-b-[var(--kz-hairline-strong)] bg-[#EAE6DA] shadow-[var(--kz-shadow-float)] lg:max-h-[calc(100dvh-4rem)]"
+          aria-label="Coleção"
+          data-lenis-prevent
+          className="absolute top-full right-0 left-0 z-40 max-h-[calc(100dvh-3.5rem)] overflow-y-auto overscroll-contain border-t border-[var(--kz-hairline)] border-b border-b-[var(--kz-hairline-strong)] bg-[#EAE6DA] shadow-[var(--kz-shadow-float)] lg:max-h-[calc(100dvh-4rem)]"
         >
           <div className="mx-auto max-w-[1380px] px-4 py-6 sm:px-8 lg:px-10 lg:py-8">
-            {/* Barra de pesquisa rápida + Novidades em móvel/tablet */}
-            <div className="mb-5 space-y-3 lg:hidden">
-              <div className="flex items-center gap-2.5 border border-[var(--kz-control-border)] bg-[#FAF9F5] px-3.5">
-                <Search className="h-4 w-4 shrink-0 text-[#3D524B]" aria-hidden="true" />
-                <label htmlFor="mobile-collection-search" className="sr-only">
-                  Pesquisar produtos Kalenza
-                </label>
-                <input
-                  id="mobile-collection-search"
-                  type="search"
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Pesquisar peça ou divisão..."
-                  className="min-h-11 w-full bg-transparent text-[14px] text-[#11241E] placeholder:text-[#3D524B] focus:outline-none"
-                />
-              </div>
-
-              {normalizedQuery && (
-                <div className="border border-[var(--kz-hairline)] bg-[#FAF9F5] p-3">
-                  {matchingProducts.length === 0 ? (
-                    <p className="py-2 text-[13px] text-[#3D524B]">
-                      Nenhum artigo encontrado para “{query}”.
-                    </p>
-                  ) : (
-                    <ul className="divide-y divide-[var(--kz-hairline)]">
-                      {matchingProducts.slice(0, 6).map((product) => (
-                        <li key={product.slug}>
-                          <a
-                            href={hrefFor(`/${product.slug}`)}
-                            onClick={(e) => handleNavClick(e, `/${product.slug}`)}
-                            className="flex min-h-11 items-center justify-between gap-3 py-2"
-                          >
-                            <div className="flex min-w-0 items-center gap-3">
-                              <img
-                                src={assetUrl(product.images[0])}
-                                alt=""
-                                width={40}
-                                height={40}
-                                className="h-10 w-10 shrink-0 border border-[var(--kz-hairline)] bg-[#F3F1EA] object-cover"
-                              />
-                              <span className="truncate text-[13.5px] font-medium text-[#11241E]">
-                                {product.shortTitle}
-                              </span>
-                            </div>
-                            <span className="kz-data shrink-0 text-[12.5px] text-[#11241E]">
-                              {formatEUR(product.price)}
-                            </span>
-                          </a>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
-              )}
-
-              <a
-                href={hrefFor('/#catalogo')}
-                onClick={(e) => handleNavClick(e, '/#catalogo')}
-                className="flex min-h-11 items-center justify-between border border-[var(--kz-hairline-strong)] bg-[#FAF9F5] px-4 text-[13px] font-medium text-[#7B1E32]"
-              >
-                <span>Novidades — Coleção completa (17 peças)</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </a>
-            </div>
+            <a
+              ref={mobileNavStartRef}
+              href={hrefFor('/#catalogo')}
+              onClick={(e) => handleNavClick(e, '/#catalogo')}
+              className="mb-5 flex min-h-11 items-center justify-between gap-3 border border-[var(--kz-hairline-strong)] bg-[#FAF9F5] px-4 text-[13px] font-medium text-[#7B1E32] lg:hidden"
+            >
+              <span>Novidades — Coleção completa (17 peças)</span>
+              <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+            </a>
 
             <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start lg:gap-10">
               {/* 10 Categorias em 2 colunas 5+5 separadas por filetes 1px */}
@@ -292,6 +274,7 @@ export function Header({ onOpenCart }: HeaderProps) {
                           <a
                             href={hrefFor(`/categoria/${category.slug}`)}
                             onClick={(e) => handleNavClick(e, `/categoria/${category.slug}`)}
+                            aria-current={currentPath === `/categoria/${category.slug}` ? 'page' : undefined}
                             onMouseEnter={() => setHoveredCategorySlug(category.slug)}
                             onFocus={() => setHoveredCategorySlug(category.slug)}
                             className="group flex min-h-11 items-center justify-between gap-3 py-3 text-[#11241E] transition-colors hover:text-[#7B1E32]"
@@ -350,7 +333,7 @@ export function Header({ onOpenCart }: HeaderProps) {
               </div>
             </div>
           </div>
-        </div>
+        </nav>
       )}
 
       {/* Barra de Pesquisa Instantânea Inline */}
@@ -372,7 +355,7 @@ export function Header({ onOpenCart }: HeaderProps) {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Procure por ByeMold, Amparo, Brasa, calçado, jardim..."
-                className="min-h-11 w-full bg-transparent text-[15px] text-[#11241E] placeholder:text-[#3D524B]/80 focus:outline-none"
+                className="min-h-11 w-full min-w-0 bg-transparent text-[16px] text-[#11241E] placeholder:text-[#3D524B]/80 focus:outline-none"
               />
               <span className="kz-data hidden shrink-0 text-[11.5px] text-[#3D524B] sm:inline">
                 {matchingProducts.length} / {PRODUCTS.length}
@@ -382,6 +365,7 @@ export function Header({ onOpenCart }: HeaderProps) {
                 onClick={() => {
                   setSearchOpen(false);
                   setQuery('');
+                  searchButtonRef.current?.focus();
                 }}
                 className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center text-[#3D524B] hover:text-[#11241E]"
                 aria-label="Fechar barra de pesquisa"
@@ -391,7 +375,7 @@ export function Header({ onOpenCart }: HeaderProps) {
             </div>
           </div>
 
-          <div className="mx-auto max-h-[62dvh] max-w-[1380px] overflow-y-auto px-4 py-5 sm:px-8 lg:px-10">
+          <div data-lenis-prevent className="mx-auto max-h-[62dvh] max-w-[1380px] overflow-y-auto px-4 py-5 sm:px-8 lg:px-10">
             {matchingCategories.length > 0 && (
               <div className="mb-5 flex flex-wrap items-center gap-2 border-b border-[var(--kz-hairline)] pb-4">
                 <span className="mr-1 text-[12px] font-medium text-[#3D524B]">Divisões:</span>

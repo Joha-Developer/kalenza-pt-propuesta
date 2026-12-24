@@ -223,6 +223,7 @@
 .snap-gallery {
   display: flex;
   overflow-x: auto;
+  overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
   -ms-overflow-style: none;
@@ -234,11 +235,13 @@
 
 .snap-gallery-slide {
   flex: 0 0 100%;
+  min-width: 0;
   scroll-snap-align: start;
   scroll-snap-stop: always;
 }
 
 .kz-strip-scroll {
+  overscroll-behavior-x: contain;
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
@@ -356,7 +359,7 @@ details.kz-accordion:not([open])::details-content {
 
 @media (prefers-reduced-motion: no-preference) {
   [data-reveal="active"]:not(:focus-within) {
-    animation: kz-intro 460ms cubic-bezier(0.22, 1, 0.36, 1) var(--kz-reveal-delay, 0ms) backwards;
+    animation: kz-intro 460ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--kz-reveal-stagger, 0) * 24ms) backwards;
   }
 }
 
@@ -364,6 +367,26 @@ details.kz-accordion:not([open])::details-content {
   from {
     opacity: 0.6;
     translate: 0 16px;
+  }
+}
+
+@media (width < 768px) and (prefers-reduced-motion: no-preference) {
+  [data-reveal="pending"]:not(:focus-within) {
+    opacity: 0;
+  }
+
+  [data-reveal="active"]:not(:focus-within) {
+    animation-name: kz-intro-mobile;
+    animation-duration: 750ms;
+    animation-delay: calc(var(--kz-reveal-stagger, 0) * 75ms);
+  }
+}
+
+@keyframes kz-intro-mobile {
+  from {
+    opacity: 0;
+    translate: 0 28px;
+    scale: 0.97;
   }
 }
 

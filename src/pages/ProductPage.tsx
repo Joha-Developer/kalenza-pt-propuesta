@@ -181,7 +181,7 @@ function ProductPageContent({
       <section className="border-b border-[var(--kz-hairline)] bg-[#F3F1EA] py-8 lg:py-14">
         <div className="mx-auto grid max-w-[1380px] grid-cols-1 gap-10 px-4 sm:px-8 lg:grid-cols-12 lg:items-start lg:gap-12 lg:px-10">
           {/* Esquerda (7 cols): Galeria 1:1 */}
-          <div className="lg:sticky lg:top-24 lg:col-span-7">
+          <div className="min-w-0 lg:sticky lg:top-24 lg:col-span-7">
             {/* Desktop: Tira vertical de miniaturas 68x68px à esquerda + Visor 1:1 */}
             <div className="hidden gap-4 lg:flex lg:items-start">
               <div className="flex w-[68px] shrink-0 flex-col gap-2.5">
@@ -252,12 +252,13 @@ function ProductPageContent({
             </div>
 
             {/* Móvel / Tablet: Carrossel scroll-snap + contador tabular 01 / 05 + pontos */}
-            <div className="lg:hidden">
+            <div className="min-w-0 lg:hidden">
               <div className="relative border border-[var(--kz-hairline)] bg-[#FAF9F5]">
                 <div
                   ref={galleryRef}
                   onScroll={handleGalleryScroll}
                   className="snap-gallery aspect-square w-full"
+                  data-lenis-prevent-horizontal
                   aria-label={`Galeria de imagens de ${product.shortTitle}`}
                 >
                   {product.images.map((img, idx) => (
@@ -305,7 +306,7 @@ function ProductPageContent({
               </div>
 
               {/* Pontos indicadores */}
-              <div className="mt-2 flex items-center justify-center gap-1">
+              <div className="mt-2 flex flex-wrap items-center justify-center gap-1">
                 {product.images.map((img, idx) => {
                   const selected = idx === activeImageIndex;
                   return (
@@ -479,12 +480,12 @@ function ProductPageContent({
                           </div>
                         </div>
 
-                        <div className="kz-data text-right">
+                        <div className="kz-data flex shrink-0 flex-col items-end gap-x-2 text-right sm:flex-row sm:items-baseline">
                           <span className="text-[14.5px] font-medium text-[#11241E]">
                             {formatEUR(pack.price)}
                           </span>
                           {packDiscount > 0 && (
-                            <span className="ml-2 text-[12px] text-[#3D524B] line-through">
+                            <span className="text-[12px] text-[#3D524B] line-through">
                               {formatEUR(pack.regularPrice)}
                             </span>
                           )}
